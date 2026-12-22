@@ -1,4 +1,5 @@
 """Runs the model with Hugging Face transformers (for Colab). Requests from many threads are grouped into batches."""
+import gc
 import queue
 import threading
 from concurrent.futures import Future
@@ -63,8 +64,23 @@ class HFModel(ChatModel):
                     if not f.done():
                         f.set_exception(e)
 
-    @torch.inference_mode()
     def _run(self, bodies):
+        """Answers a batch. If the GPU runs out of memory, the batch is split in half and later batches stay smaller."""
+        try:
+            return self._run_once(bodies)
+        except torch.OutOfMemoryError:
+            if len(bodies) == 1:
+                raise
+        # Outside the except block, so the failed attempt's memory can be freed first.
+        gc.collect()
+        torch.cuda.empty_cache()
+        half = len(bodies) // 2
+        self.batch = min(self.batch, max(half, 1))
+        print(f"GPU memory was full, so the batch size is now {self.batch}. The run continues.", flush=True)
+        return self._run(bodies[:half]) + self._run(bodies[half:])
+
+    @torch.inference_mode()
+    def _run_once(self, bodies):
         prompts = [self.tok.apply_chat_template(b["messages"], tokenize=False, add_generation_prompt=True, **self.chat_kw) for b in bodies]
         x = self.tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to(self.device)
         # Plain greedy search over the noisy scores; the model's own sampling defaults are switched off.

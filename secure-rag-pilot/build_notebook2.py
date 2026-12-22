@@ -47,7 +47,7 @@ class Model2(Prompts2, HFModel):
     pass
 
 REPO, REVISION = 'Qwen/Qwen3-4B', '1cfa9a7208912126459214e8b04321603b3df60c'
-llm = Model2('qwen3-4b-fp16', repo=REPO, revision=REVISION, chat_kw={'enable_thinking': False}, batch=64, cache=f'{SAVE}/cache')
+llm = Model2('qwen3-4b-fp16', repo=REPO, revision=REVISION, chat_kw={'enable_thinking': False}, batch=32, cache=f'{SAVE}/cache')
 os.makedirs(f'{SAVE}/results', exist_ok=True)
 info = {'model': REPO, 'revision': REVISION, 'gpu': torch.cuda.get_device_name(0), 'python': platform.python_version(),
         'torch': torch.__version__, 'transformers': transformers.__version__}

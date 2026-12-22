@@ -2,7 +2,7 @@
 
 **Question:** after a careful deletion (method C or D), can a coworker who compares answers tell that a *secret* was deleted?
 
-**Setup:** Qwen3-4B, 60 new fictional teams (numbers 2000 to 2059). Each team has one private message and one public message
+**Setup:** Qwen3-4B (4-bit since the last change below), 60 new fictional teams (numbers 2000 to 2059). Each team has one private message and one public message
 with the same kind of work limit (for example "I cannot travel before May") from different people.
 
 ## Step 1: practice gate (teams 1100 to 1123, never used in the test)
@@ -40,6 +40,15 @@ Methods A and B, the public limit alone, and guessing the right person are repor
   3. Practice uses 24 new teams, because the first 12 were used to find these problems.
 
   The gate, both rules, the attack and the 60 test teams are unchanged.
+
+- **22 December 2026, first start of the test stopped by a crash** (the GPU ran out of memory). No result was calculated. Only the number of
+  questions processed together changed: 32 instead of 64, and fewer if memory runs out again. Finished replies are reused.
+  The assistant, gate, rules, attack and test teams are unchanged.
+
+- **22 December 2026, moved from Colab to a laptop** (RTX 3050, 4 GB) before any test result was calculated. The model is now the official 4-bit
+  version of the same Qwen3-4B (`Qwen3-4B-Q4_K_M.gguf`), run with Ollama 0.40.25 by `run_local.py`. It may answer differently from the
+  full-precision version, so practice is repeated on the same 24 practice teams and must pass again. Colab replies are not reused.
+  Prompts, temperature, gate, rules, attack and test teams are unchanged.
 
 ## Known limits
 - The private reason is removed before notes are written. Assistants that do not do this may leak more.
