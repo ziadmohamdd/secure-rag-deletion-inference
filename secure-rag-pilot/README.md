@@ -3,8 +3,8 @@
 A shared assistant stores team messages and writes notes from them. One private message per team is deleted.
 An ordinary coworker compares the assistant's answers from before and after.
 
-**Status:** first pilot with a real model finished. Read `RESULTS.md` before quoting any number.
-Test 2 is built but has not been run with a real model.
+**Status:** both tests finished. Read `RESULTS.md` (test 1) and `RESULTS2.md` (test 2, PARTIAL) before quoting any number.
+Deletions are noticeable, but the attack could not tell a secret deletion from an ordinary one.
 
 | File | Purpose |
 |---|---|
@@ -18,6 +18,8 @@ Test 2 is built but has not been run with a real model.
 | `RULES2.md` | **Test 2:** rules fixed before the run |
 | `test2.py`, `test_test2.py` | Test 2 and its checks |
 | `test2_colab.ipynb` | Test 2 in one notebook, built by `build_notebook2.py` |
+| `run_local.py` | Runs test 2 on this computer with a 4-bit model (needs `runtime/` and `models/`, not in Git) |
+| `RESULTS2.md`, `check_results2.py` | Test 2 result and the extra checks behind it |
 | `test_pilot.py` | Checks the deletion logic, the access rule and that the attack finds nothing when nothing is there |
 
     python -m unittest                       # tests
