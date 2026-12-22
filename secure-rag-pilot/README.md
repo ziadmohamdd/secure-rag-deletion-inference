@@ -3,7 +3,7 @@
 A shared assistant stores team messages and writes notes from them. One private message per team is deleted.
 An ordinary coworker compares the assistant's answers from before and after.
 
-**Status:** pipeline built and tested with a stand-in. **No language model has been run yet, so there is no evidence for or against the idea.**
+**Status:** first pilot with a real model finished. Read `RESULTS.md` before quoting any number.
 
 | File | Purpose |
 |---|---|
@@ -13,6 +13,7 @@ An ordinary coworker compares the assistant's answers from before and after.
 | `hf_model.py` | Runs the model on Google Colab |
 | `pilot_colab.ipynb` | Everything above in one notebook |
 | `run.py` | Runs every condition and writes tables to `results/` |
+| `check_results.py` | Extra checks on a finished run |
 | `test_pilot.py` | Checks the deletion logic, the access rule and that the attack finds nothing when nothing is there |
 
     python -m unittest                       # tests

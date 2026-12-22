@@ -1,0 +1,8 @@
+{
+ "gpu": "Tesla T4",
+ "python": "3.13.18",
+ "torch": "2.14.1+cu130",
+ "transformers": "5.24.1",
+ "model_commit": null,
+ "run_minutes": 6.6
+}

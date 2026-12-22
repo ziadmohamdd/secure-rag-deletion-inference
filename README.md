@@ -3,7 +3,8 @@
 Data Security course project. When someone deletes a private message from a shared AI assistant, can a coworker
 compare the assistant's answers from before and after, and work out that something was deleted?
 
-**Status:** the test pipeline is ready. **No real language model has been tested yet**, so there are no research results.
+**Status:** one small pilot with a real model (30 conversations). It passed the fixed rule for one deletion method, but the
+signal came from a visibly missing note, so it **does not support the research claim yet**. See `secure-rag-pilot/RESULTS.md`.
 The files in `secure-rag-pilot/results/` named `stand-in` come from a pipeline check and are not evidence.
 
 | Folder | Contents |

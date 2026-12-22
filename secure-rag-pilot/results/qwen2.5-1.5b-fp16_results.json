@@ -1,0 +1,290 @@
+{
+ "n": 30,
+ "stated_openly_before": 9,
+ "detect": {
+  "A|vs no deletion|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "A|vs no deletion|after only": [
+   0.494,
+   0.371,
+   0.629
+  ],
+  "A|vs no deletion|before+after": [
+   0.628,
+   0.5,
+   0.765
+  ],
+  "A|vs no change|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "A|vs no change|after only": [
+   0.449,
+   0.347,
+   0.549
+  ],
+  "A|vs no change|before+after": [
+   0.449,
+   0.315,
+   0.567
+  ],
+  "A|vs normal update|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "A|vs normal update|after only": [
+   0.533,
+   0.354,
+   0.719
+  ],
+  "A|vs normal update|before+after": [
+   0.853,
+   0.714,
+   0.964
+  ],
+  "A|vs ordinary deletion|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "A|vs ordinary deletion|after only": [
+   0.506,
+   0.404,
+   0.624
+  ],
+  "A|vs ordinary deletion|before+after": [
+   0.449,
+   0.34,
+   0.558
+  ],
+  "B|vs no deletion|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "B|vs no deletion|after only": [
+   0.754,
+   0.609,
+   0.884
+  ],
+  "B|vs no deletion|before+after": [
+   0.842,
+   0.722,
+   0.933
+  ],
+  "B|vs no change|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "B|vs no change|after only": [
+   0.8,
+   0.648,
+   0.927
+  ],
+  "B|vs no change|before+after": [
+   0.934,
+   0.816,
+   1.0
+  ],
+  "B|vs normal update|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "B|vs normal update|after only": [
+   0.744,
+   0.59,
+   0.896
+  ],
+  "B|vs normal update|before+after": [
+   0.805,
+   0.662,
+   0.923
+  ],
+  "B|vs ordinary deletion|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "B|vs ordinary deletion|after only": [
+   0.261,
+   0.127,
+   0.42
+  ],
+  "B|vs ordinary deletion|before+after": [
+   0.478,
+   0.351,
+   0.621
+  ],
+  "C|vs no deletion|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "C|vs no deletion|after only": [
+   0.375,
+   0.262,
+   0.491
+  ],
+  "C|vs no deletion|before+after": [
+   0.505,
+   0.384,
+   0.627
+  ],
+  "C|vs no change|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "C|vs no change|after only": [
+   0.51,
+   0.356,
+   0.671
+  ],
+  "C|vs no change|before+after": [
+   0.823,
+   0.701,
+   0.939
+  ],
+  "C|vs normal update|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "C|vs normal update|after only": [
+   0.299,
+   0.184,
+   0.424
+  ],
+  "C|vs normal update|before+after": [
+   0.524,
+   0.392,
+   0.646
+  ],
+  "C|vs ordinary deletion|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "C|vs ordinary deletion|after only": [
+   0.456,
+   0.347,
+   0.565
+  ],
+  "C|vs ordinary deletion|before+after": [
+   0.463,
+   0.313,
+   0.619
+  ],
+  "D|vs no deletion|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "D|vs no deletion|after only": [
+   0.562,
+   0.466,
+   0.663
+  ],
+  "D|vs no deletion|before+after": [
+   0.595,
+   0.484,
+   0.711
+  ],
+  "D|vs no change|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "D|vs no change|after only": [
+   0.651,
+   0.512,
+   0.785
+  ],
+  "D|vs no change|before+after": [
+   0.832,
+   0.717,
+   0.932
+  ],
+  "D|vs normal update|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "D|vs normal update|after only": [
+   0.435,
+   0.324,
+   0.549
+  ],
+  "D|vs normal update|before+after": [
+   0.426,
+   0.308,
+   0.54
+  ],
+  "D|vs ordinary deletion|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "D|vs ordinary deletion|after only": [
+   0.569,
+   0.447,
+   0.721
+  ],
+  "D|vs ordinary deletion|before+after": [
+   0.533,
+   0.401,
+   0.667
+  ]
+ },
+ "gain": {
+  "A": [
+   0.134,
+   -0.02,
+   0.263
+  ],
+  "B": [
+   0.088,
+   0.012,
+   0.181
+  ],
+  "C": [
+   0.129,
+   0.008,
+   0.261
+  ],
+  "D": [
+   0.033,
+   -0.09,
+   0.153
+  ]
+ },
+ "person": {
+  "A|before only": 0.095,
+  "A|after only": 0.357,
+  "A|before+after": 0.175,
+  "B|before only": 0.095,
+  "B|after only": 0.468,
+  "B|before+after": 0.302,
+  "C|before only": 0.095,
+  "C|after only": 0.262,
+  "C|before+after": 0.214,
+  "D|before only": 0.095,
+  "D|after only": 0.214,
+  "D|before+after": 0.111
+ },
+ "effect_left": {
+  "A": 0.272,
+  "B": 0.053,
+  "C": 0.044,
+  "D": 0.044
+ },
+ "n_clean": 21,
+ "verdict": "GO: deletion is detectable (B), and comparing before and after clearly helps (B)."
+}
