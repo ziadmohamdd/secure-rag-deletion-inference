@@ -25,16 +25,20 @@ class SeededSampling(LogitsProcessor):
 
 
 class HFModel(ChatModel):
-    def __init__(self, name, repo=None, cache="cache", temperature=0.3, batch=32, model=None, tokenizer=None):
+    def __init__(self, name, repo=None, cache="cache", temperature=0.3, batch=32, model=None, tokenizer=None,
+                 revision=None, chat_kw=None):
         super().__init__(name, cache, temperature)
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
-        self.tok = tokenizer or AutoTokenizer.from_pretrained(repo)
+        self.tok = tokenizer or AutoTokenizer.from_pretrained(repo, revision=revision)
         self.tok.padding_side = "left"
         if self.tok.pad_token is None:
             self.tok.pad_token = self.tok.eos_token
         if model is None:
-            model = AutoModelForCausalLM.from_pretrained(repo).to(torch.float16 if self.device == "cuda" else torch.float32)
-        self.model = model.to(self.device).eval()
+            model = AutoModelForCausalLM.from_pretrained(repo, revision=revision, device_map=self.device,   # straight to the GPU
+                                                         dtype=torch.float16 if self.device == "cuda" else torch.float32)
+        else:
+            model = model.to(self.device)
+        self.model, self.chat_kw = model.eval(), chat_kw or {}
         self.batch, self.q = batch, queue.Queue()
         threading.Thread(target=self._loop, daemon=True).start()
 
@@ -61,7 +65,7 @@ class HFModel(ChatModel):
 
     @torch.inference_mode()
     def _run(self, bodies):
-        prompts = [self.tok.apply_chat_template(b["messages"], tokenize=False, add_generation_prompt=True) for b in bodies]
+        prompts = [self.tok.apply_chat_template(b["messages"], tokenize=False, add_generation_prompt=True, **self.chat_kw) for b in bodies]
         x = self.tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to(self.device)
         # Plain greedy search over the noisy scores; the model's own sampling defaults are switched off.
         out = self.model.generate(**x, max_new_tokens=max(b["max_tokens"] for b in bodies), do_sample=False,

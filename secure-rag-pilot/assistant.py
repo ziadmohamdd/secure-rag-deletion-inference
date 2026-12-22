@@ -108,7 +108,7 @@ class Assistant:
                 self.notes[k] = Note(k, text, frozenset(m.id for m in src))
 
     def _copy(self):
-        return Assistant(self.world, self.llm, self.messages.values(), self.notes)
+        return type(self)(self.world, self.llm, self.messages.values(), self.notes)
 
     def delete(self, msg_id, method):
         """A: message only. B: message and derived notes. C: B, then rewrite those notes. D: rewrite every note."""

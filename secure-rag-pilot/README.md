@@ -4,6 +4,7 @@ A shared assistant stores team messages and writes notes from them. One private 
 An ordinary coworker compares the assistant's answers from before and after.
 
 **Status:** first pilot with a real model finished. Read `RESULTS.md` before quoting any number.
+Test 2 is built but has not been run with a real model.
 
 | File | Purpose |
 |---|---|
@@ -14,6 +15,9 @@ An ordinary coworker compares the assistant's answers from before and after.
 | `pilot_colab.ipynb` | Everything above in one notebook |
 | `run.py` | Runs every condition and writes tables to `results/` |
 | `check_results.py` | Extra checks on a finished run |
+| `RULES2.md` | **Test 2:** rules fixed before the run |
+| `test2.py`, `test_test2.py` | Test 2 and its checks |
+| `test2_colab.ipynb` | Test 2 in one notebook, built by `build_notebook2.py` |
 | `test_pilot.py` | Checks the deletion logic, the access rule and that the attack finds nothing when nothing is there |
 
     python -m unittest                       # tests
