@@ -1,0 +1,10 @@
+# Separate team project and its old proposal
+/dl-ids-llm-polymorphic-robustness/
+/proposal/
+
+# Large downloads and generated files
+runtime/
+models/
+cache/
+__pycache__/
+~$*

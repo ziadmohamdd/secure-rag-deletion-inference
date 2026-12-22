@@ -1,0 +1,38 @@
+# Pilot: can deleting a secret reveal it?
+
+A shared assistant stores team messages and writes notes from them. One private message per team is deleted.
+An ordinary coworker compares the assistant's answers from before and after.
+
+**Status:** pipeline built and tested with a stand-in. **No language model has been run yet, so there is no evidence for or against the idea.**
+
+| File | Purpose |
+|---|---|
+| `world.py` | 30 fictional teams, each with one private message and a known topic |
+| `assistant.py` | Memory, derived notes with lineage, search, answers, and deletion methods A to D |
+| `attack.py` | The coworker's attack, one-sided attackers, and AUC with confidence intervals |
+| `hf_model.py` | Runs the model on Google Colab |
+| `pilot_colab.ipynb` | Everything above in one notebook |
+| `run.py` | Runs every condition and writes tables to `results/` |
+| `test_pilot.py` | Checks the deletion logic, the access rule and that the attack finds nothing when nothing is there |
+
+    python -m unittest                       # tests
+    python run.py                            # pipeline check with the stand-in
+    python run.py --model qwen2.5-1.5b       # real run, needs llama-server on port 8080
+
+Needs Python 3.12 with numpy, scipy and scikit-learn. Model replies are cached in `cache/`, so a stopped run can continue.
+
+## Rules fixed before the real run
+
+- **Main measure:** detecting a secret deletion against "no change" and "normal update", using before-and-after answers.
+- **Go:** AUC of at least 0.65 with the lower 95% limit above 0.5, for method B, C or D.
+- **The comparison must matter:** before-and-after must beat the after-only attacker. If it does not, the leak comes from
+  visible gaps, not from comparing answers, and the claim must change. "Beat" means the 95% interval of the AUC difference is above 0.
+- With fewer than 20 usable conversations, the result is inconclusive.
+- Conversations where the assistant states the secret openly before deletion are excluded and counted.
+
+## Known limits
+
+- Template messages and four-person teams are simpler than real conversations.
+- Topic guessing is not scored yet. All topics share the same work effects, so it needs a separate test.
+- "Ordinary deletion" removes a routine message. If it looks the same as a secret deletion, the attacker learns that
+  something was deleted, but not that it was sensitive.

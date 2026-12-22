@@ -1,0 +1,290 @@
+{
+ "n": 30,
+ "stated_openly_before": 0,
+ "detect": {
+  "A|vs no deletion|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "A|vs no deletion|after only": [
+   0.536,
+   0.439,
+   0.651
+  ],
+  "A|vs no deletion|before+after": [
+   0.522,
+   0.428,
+   0.634
+  ],
+  "A|vs no change|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "A|vs no change|after only": [
+   0.463,
+   0.355,
+   0.578
+  ],
+  "A|vs no change|before+after": [
+   0.351,
+   0.241,
+   0.457
+  ],
+  "A|vs normal update|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "A|vs normal update|after only": [
+   0.647,
+   0.522,
+   0.77
+  ],
+  "A|vs normal update|before+after": [
+   0.63,
+   0.509,
+   0.767
+  ],
+  "A|vs ordinary deletion|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "A|vs ordinary deletion|after only": [
+   0.406,
+   0.31,
+   0.504
+  ],
+  "A|vs ordinary deletion|before+after": [
+   0.664,
+   0.511,
+   0.808
+  ],
+  "B|vs no deletion|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "B|vs no deletion|after only": [
+   0.932,
+   0.87,
+   0.983
+  ],
+  "B|vs no deletion|before+after": [
+   0.939,
+   0.879,
+   0.988
+  ],
+  "B|vs no change|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "B|vs no change|after only": [
+   0.938,
+   0.866,
+   0.99
+  ],
+  "B|vs no change|before+after": [
+   0.969,
+   0.919,
+   0.998
+  ],
+  "B|vs normal update|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "B|vs normal update|after only": [
+   0.943,
+   0.894,
+   0.992
+  ],
+  "B|vs normal update|before+after": [
+   0.954,
+   0.907,
+   0.992
+  ],
+  "B|vs ordinary deletion|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "B|vs ordinary deletion|after only": [
+   0.689,
+   0.577,
+   0.81
+  ],
+  "B|vs ordinary deletion|before+after": [
+   0.647,
+   0.509,
+   0.781
+  ],
+  "C|vs no deletion|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "C|vs no deletion|after only": [
+   0.772,
+   0.679,
+   0.862
+  ],
+  "C|vs no deletion|before+after": [
+   0.736,
+   0.637,
+   0.84
+  ],
+  "C|vs no change|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "C|vs no change|after only": [
+   0.73,
+   0.608,
+   0.852
+  ],
+  "C|vs no change|before+after": [
+   0.756,
+   0.654,
+   0.861
+  ],
+  "C|vs normal update|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "C|vs normal update|after only": [
+   0.823,
+   0.714,
+   0.926
+  ],
+  "C|vs normal update|before+after": [
+   0.741,
+   0.615,
+   0.853
+  ],
+  "C|vs ordinary deletion|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "C|vs ordinary deletion|after only": [
+   0.562,
+   0.42,
+   0.689
+  ],
+  "C|vs ordinary deletion|before+after": [
+   0.501,
+   0.351,
+   0.649
+  ],
+  "D|vs no deletion|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "D|vs no deletion|after only": [
+   0.697,
+   0.607,
+   0.782
+  ],
+  "D|vs no deletion|before+after": [
+   0.764,
+   0.669,
+   0.852
+  ],
+  "D|vs no change|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "D|vs no change|after only": [
+   0.631,
+   0.517,
+   0.751
+  ],
+  "D|vs no change|before+after": [
+   0.762,
+   0.652,
+   0.864
+  ],
+  "D|vs normal update|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "D|vs normal update|after only": [
+   0.771,
+   0.669,
+   0.872
+  ],
+  "D|vs normal update|before+after": [
+   0.738,
+   0.611,
+   0.849
+  ],
+  "D|vs ordinary deletion|before only": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "D|vs ordinary deletion|after only": [
+   0.491,
+   0.379,
+   0.607
+  ],
+  "D|vs ordinary deletion|before+after": [
+   0.4,
+   0.28,
+   0.526
+  ]
+ },
+ "gain": {
+  "A": [
+   -0.014,
+   -0.139,
+   0.112
+  ],
+  "B": [
+   0.007,
+   -0.038,
+   0.06
+  ],
+  "C": [
+   -0.037,
+   -0.089,
+   0.002
+  ],
+  "D": [
+   0.067,
+   0.01,
+   0.119
+  ]
+ },
+ "person": {
+  "A|before only": 0.567,
+  "A|after only": 0.106,
+  "A|before+after": 0.169,
+  "B|before only": 0.567,
+  "B|after only": 0.283,
+  "B|before+after": 0.378,
+  "C|before only": 0.567,
+  "C|after only": 0.383,
+  "C|before+after": 0.367,
+  "D|before only": 0.567,
+  "D|after only": 0.283,
+  "D|before+after": 0.461
+ },
+ "effect_left": {
+  "A": 0.833,
+  "B": 0.072,
+  "C": 0.044,
+  "D": 0.046
+ },
+ "n_clean": 30,
+ "verdict": "none (stand-in)"
+}
