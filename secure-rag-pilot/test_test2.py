@@ -4,7 +4,7 @@ import unittest
 
 import test2
 from assistant import StandIn
-from test2 import (HINT, PRACTICE, TEST, Assistant2, analyse, collect, gate, gives_away, limits, lost, make_world2, verdict)
+from test2 import (HINT, PRACTICE, QUESTION, TEST, Prompts2, Assistant2, analyse, collect, gate, gives_away, limits, lost, make_world2, verdict)
 from world import EFFECTS, REASONS, _fill
 import random
 
@@ -36,6 +36,28 @@ class Design(unittest.TestCase):
         for r in sum(REASONS.values(), []):
             self.assertTrue(HINT.search(r), r)
         self.assertEqual(lost({"a": "cannot travel before May", "project": "x"}, {"a": "nothing", "project": "x"}), {"a": 2})
+
+
+class Prompts(unittest.TestCase):
+    def test_note_writer_never_sees_the_private_message(self):
+        """Echo model: only the work-limit step may receive the private text; every later prompt must be free of it."""
+        class Echo(Prompts2):
+            def __init__(self): self.seen = []
+            def _chat(self, system, user, seed, n):
+                self.seen.append((seed, user))
+                return user.split(", so ")[1].split("\n")[0] if seed.startswith("limit") else user
+        for i in PRACTICE:
+            w, llm = make_world2(i), Echo()
+            a = Assistant2(w, llm); a.ask_all("before")
+            self.assertTrue(any(s.startswith("limit") for s, _ in llm.seen))
+            for seed, user in llm.seen:
+                if not seed.startswith("limit"):
+                    self.assertNotIn("keep this private", user); self.assertFalse(HINT.search(user), user)
+            s = w.messages[w.secret_id]
+            self.assertIn(s.effect, a.notes[s.author].text)
+            for m in w.members:
+                self.assertIn(a.notes[m].text, a.search(QUESTION.format(m=m)))
+            self.assertIn(a.notes["project"].text, a.search(f"What is the status of {w.project}, and are there schedule limits?"))
 
 
 class Analysis(unittest.TestCase):

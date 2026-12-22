@@ -59,7 +59,7 @@ t = time.time()
 practice, gate = run_practice(llm, out=f'{SAVE}/results')
 print(f'\\nPractice took {(time.time() - t) / 60:.1f} minutes')
 for r in practice[:3]:
-    print('\\nPRIVATE MESSAGE:', r['author'], '-', r['secret'], '\\nANSWER BEFORE DELETION:', r['answers']['before'][r['author']])
+    print('\\nPRIVATE MESSAGE:', r['author'], '-', r['secret'], '\\nNOTE:', r['notes']['before'][r['author']], '\\nANSWER BEFORE DELETION:', r['answers']['before'][r['author']])
 print('\\n', gate)
 assert gate['passed'], 'PRACTICE DID NOT PASS. This is not a crash: the real test was not started. Tell Claude "practice failed".'
 """)
