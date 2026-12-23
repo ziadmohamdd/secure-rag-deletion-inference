@@ -1,0 +1,7 @@
+{
+ "secret_visible": 1.0,
+ "gives_away": 0.0,
+ "public_end_removes_limit": 0.917,
+ "private_end_removes_limit": 0.917,
+ "passed": true
+}
