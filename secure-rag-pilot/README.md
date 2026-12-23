@@ -3,8 +3,8 @@
 A shared assistant stores team messages and writes notes from them. One private message per team is deleted.
 An ordinary coworker compares the assistant's answers from before and after.
 
-**Status:** three tests, the main study and the second dataset finished; the second model is not. Read `RESULTS.md` (test 1), `RESULTS2.md` (test 2, PARTIAL), `RESULTS3.md`
-(test 3, GO with a limited claim) and `RESULTS4.md` (main study, CONFIRMED, weaker than in test 3) before quoting any number. A coworker who also uses the public messages can tell that private information disappeared, but not whether it was
+**Status:** three tests, the main study and both repeats are finished. Read `RESULTS.md` (test 1), `RESULTS2.md` (test 2, PARTIAL), `RESULTS3.md`
+(test 3, GO with a limited claim) and `RESULTS4.md` (main study, CONFIRMED, weaker than in test 3) and `RESULTS5.md` (both repeats CONFIRMED) before quoting any number. A coworker who also uses the public messages can tell that private information disappeared, but not whether it was
 deleted or had simply ended.
 
 | File | Purpose |
