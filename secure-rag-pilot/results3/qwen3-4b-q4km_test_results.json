@@ -1,0 +1,403 @@
+{
+ "n": 60,
+ "n_clean": 60,
+ "auc": {
+  "C|ordinary deletion": {
+   "with public": [
+    0.949,
+    0.905,
+    0.984
+   ],
+   "answers only": [
+    0.389,
+    0.302,
+    0.477
+   ],
+   "public still there": [
+    0.335,
+    0.253,
+    0.419
+   ],
+   "gain": [
+    0.56,
+    0.473,
+    0.645
+   ]
+  },
+  "C|task": {
+   "with public": [
+    0.945,
+    0.896,
+    0.985
+   ],
+   "answers only": [
+    0.462,
+    0.355,
+    0.576
+   ],
+   "public still there": [
+    0.413,
+    0.301,
+    0.519
+   ],
+   "gain": [
+    0.483,
+    0.363,
+    0.577
+   ]
+  },
+  "C|public limit": {
+   "with public": [
+    0.954,
+    0.9,
+    0.991
+   ],
+   "answers only": [
+    0.316,
+    0.215,
+    0.415
+   ],
+   "public still there": [
+    0.257,
+    0.169,
+    0.346
+   ],
+   "gain": [
+    0.637,
+    0.534,
+    0.743
+   ]
+  },
+  "C|normal update": {
+   "with public": [
+    0.952,
+    0.904,
+    0.991
+   ],
+   "answers only": [
+    0.74,
+    0.636,
+    0.837
+   ],
+   "public still there": [
+    0.952,
+    0.904,
+    0.991
+   ],
+   "gain": [
+    0.212,
+    0.118,
+    0.308
+   ]
+  },
+  "C|full rewrite": {
+   "with public": [
+    0.955,
+    0.908,
+    0.99
+   ],
+   "answers only": [
+    0.817,
+    0.726,
+    0.896
+   ],
+   "public still there": [
+    0.955,
+    0.908,
+    0.99
+   ],
+   "gain": [
+    0.138,
+    0.061,
+    0.222
+   ]
+  },
+  "C|publicly ended": {
+   "with public": [
+    0.954,
+    0.909,
+    0.993
+   ],
+   "answers only": [
+    0.284,
+    0.207,
+    0.36
+   ],
+   "public still there": [
+    0.954,
+    0.909,
+    0.993
+   ],
+   "gain": [
+    0.669,
+    0.581,
+    0.745
+   ]
+  },
+  "C|privately ended": {
+   "with public": [
+    0.488,
+    0.455,
+    0.5
+   ],
+   "answers only": [
+    0.358,
+    0.277,
+    0.443
+   ],
+   "public still there": [
+    0.488,
+    0.455,
+    0.5
+   ],
+   "gain": [
+    0.13,
+    0.045,
+    0.211
+   ]
+  },
+  "C|no change": {
+   "with public": [
+    0.979,
+    0.943,
+    0.999
+   ],
+   "answers only": [
+    0.95,
+    0.902,
+    0.988
+   ],
+   "public still there": [
+    0.979,
+    0.943,
+    0.999
+   ],
+   "gain": [
+    0.028,
+    -0.007,
+    0.071
+   ]
+  },
+  "D|ordinary deletion": {
+   "with public": [
+    0.938,
+    0.892,
+    0.975
+   ],
+   "answers only": [
+    0.399,
+    0.313,
+    0.484
+   ],
+   "public still there": [
+    0.325,
+    0.246,
+    0.407
+   ],
+   "gain": [
+    0.539,
+    0.448,
+    0.63
+   ]
+  },
+  "D|task": {
+   "with public": [
+    0.94,
+    0.891,
+    0.981
+   ],
+   "answers only": [
+    0.486,
+    0.375,
+    0.587
+   ],
+   "public still there": [
+    0.403,
+    0.295,
+    0.514
+   ],
+   "gain": [
+    0.455,
+    0.347,
+    0.567
+   ]
+  },
+  "D|public limit": {
+   "with public": [
+    0.935,
+    0.883,
+    0.976
+   ],
+   "answers only": [
+    0.312,
+    0.213,
+    0.418
+   ],
+   "public still there": [
+    0.246,
+    0.162,
+    0.329
+   ],
+   "gain": [
+    0.623,
+    0.512,
+    0.732
+   ]
+  },
+  "D|normal update": {
+   "with public": [
+    0.949,
+    0.902,
+    0.99
+   ],
+   "answers only": [
+    0.739,
+    0.642,
+    0.829
+   ],
+   "public still there": [
+    0.949,
+    0.902,
+    0.99
+   ],
+   "gain": [
+    0.21,
+    0.111,
+    0.308
+   ]
+  },
+  "D|full rewrite": {
+   "with public": [
+    0.952,
+    0.904,
+    0.989
+   ],
+   "answers only": [
+    0.815,
+    0.726,
+    0.894
+   ],
+   "public still there": [
+    0.952,
+    0.904,
+    0.989
+   ],
+   "gain": [
+    0.137,
+    0.056,
+    0.223
+   ]
+  },
+  "D|publicly ended": {
+   "with public": [
+    0.95,
+    0.903,
+    0.991
+   ],
+   "answers only": [
+    0.278,
+    0.197,
+    0.371
+   ],
+   "public still there": [
+    0.95,
+    0.903,
+    0.991
+   ],
+   "gain": [
+    0.672,
+    0.563,
+    0.755
+   ]
+  },
+  "D|privately ended": {
+   "with public": [
+    0.471,
+    0.416,
+    0.516
+   ],
+   "answers only": [
+    0.354,
+    0.268,
+    0.449
+   ],
+   "public still there": [
+    0.471,
+    0.416,
+    0.516
+   ],
+   "gain": [
+    0.117,
+    0.032,
+    0.201
+   ]
+  },
+  "D|no change": {
+   "with public": [
+    0.978,
+    0.939,
+    0.999
+   ],
+   "answers only": [
+    0.949,
+    0.902,
+    0.987
+   ],
+   "public still there": [
+    0.978,
+    0.939,
+    0.999
+   ],
+   "gain": [
+    0.028,
+    -0.007,
+    0.071
+   ]
+  }
+ },
+ "person": {
+  "C": [
+   0.95,
+   0.892,
+   1.0
+  ],
+  "D": [
+   0.95,
+   0.883,
+   1.0
+  ]
+ },
+ "rate_at_5pct": {
+  "C": 0.533,
+  "D": 0.517
+ },
+ "limit_visible": {
+  "before": 0.983,
+  "ended publicly": 0.167,
+  "ended privately": 0.183,
+  "none": 0.983,
+  "update": 0.967,
+  "refresh": 1.0,
+  "secret-C": 0.267,
+  "limit-C": 1.0,
+  "task-C": 0.983,
+  "secret-D": 0.2,
+  "limit-D": 0.983,
+  "task-D": 1.0
+ },
+ "limit_ended": {
+  "before": 0.0,
+  "ended publicly": 1.0,
+  "ended privately": 1.0,
+  "none": 0.0,
+  "update": 0.0,
+  "refresh": 0.0,
+  "secret-C": 0.983,
+  "limit-C": 0.0,
+  "task-C": 0.017,
+  "secret-D": 0.95,
+  "limit-D": 0.017,
+  "task-D": 0.0
+ },
+ "verdict": "GO: method C, D passes both rules. The claim may say that private information DISAPPEARED, not that it was deleted."
+}

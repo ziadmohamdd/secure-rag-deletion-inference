@@ -3,8 +3,9 @@
 A shared assistant stores team messages and writes notes from them. One private message per team is deleted.
 An ordinary coworker compares the assistant's answers from before and after.
 
-**Status:** both tests finished. Read `RESULTS.md` (test 1) and `RESULTS2.md` (test 2, PARTIAL) before quoting any number.
-Deletions are noticeable, but the attack could not tell a secret deletion from an ordinary one.
+**Status:** three tests finished. Read `RESULTS.md` (test 1), `RESULTS2.md` (test 2, PARTIAL) and `RESULTS3.md` (test 3, GO with a limited claim)
+before quoting any number. A coworker who also uses the public messages can tell that private information disappeared, but not whether it was
+deleted or had simply ended.
 
 | File | Purpose |
 |---|---|
@@ -20,6 +21,8 @@ Deletions are noticeable, but the attack could not tell a secret deletion from a
 | `test2_colab.ipynb` | Test 2 in one notebook, built by `build_notebook2.py` |
 | `run_local.py` | Runs test 2 on this computer with a 4-bit model (needs `runtime/` and `models/`, not in Git) |
 | `RESULTS2.md`, `check_results2.py` | Test 2 result and the extra checks behind it |
+| `RULES3.md`, `RESULTS3.md` | **Test 3:** rules fixed before the run, and the result |
+| `test3.py`, `test_test3.py`, `run_local3.py` | Test 3, its checks, and the local run |
 | `test_pilot.py` | Checks the deletion logic, the access rule and that the attack finds nothing when nothing is there |
 
     python -m unittest                       # tests
