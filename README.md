@@ -12,5 +12,6 @@ The files in `secure-rag-pilot/results/` named `stand-in` come from a pipeline c
 |---|---|
 | `secure-rag-proposal/` | Project proposal (Word) |
 | `secure-rag-pilot/` | Test code, Colab notebook, and the pass/fail rules |
+| `secure-rag-report/` | Course report and paper draft (Word and PDF), with the scripts that build them |
 
 See `secure-rag-pilot/README.md` for details. All people and secrets in the data are fictional.
