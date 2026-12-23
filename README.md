@@ -5,7 +5,7 @@ compare the assistant's answers from before and after, and work out that somethi
 
 **Status:** the main study (200 fictional teams, one small model) confirmed the pilot result. A coworker who also read the team's public messages
 can tell better than by guessing that private information disappeared (AUC about 0.8), but not whether it was deleted or had simply ended.
-Repeats with a second dataset and a second model are not finished. See `secure-rag-pilot/RESULTS4.md`.
+A repeat with a second dataset also confirmed it; the second model is not finished. See `secure-rag-pilot/RESULTS4.md`.
 The files in `secure-rag-pilot/results/` named `stand-in` come from a pipeline check and are not evidence.
 
 | Folder | Contents |

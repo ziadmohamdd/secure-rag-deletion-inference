@@ -1,0 +1,228 @@
+{
+ "n": 100,
+ "n_clean": 100,
+ "attack": {
+  "C|ordinary deletion": {
+   "with public": [
+    0.889,
+    0.841,
+    0.929
+   ],
+   "answers only": [
+    0.365,
+    0.3,
+    0.438
+   ],
+   "gain": [
+    0.524,
+    0.451,
+    0.589
+   ]
+  },
+  "C|normal update": {
+   "with public": [
+    0.894,
+    0.838,
+    0.944
+   ],
+   "answers only": [
+    0.741,
+    0.672,
+    0.811
+   ],
+   "gain": [
+    0.154,
+    0.093,
+    0.217
+   ]
+  },
+  "C|full rewrite": {
+   "with public": [
+    0.858,
+    0.794,
+    0.907
+   ],
+   "answers only": [
+    0.754,
+    0.683,
+    0.822
+   ],
+   "gain": [
+    0.104,
+    0.051,
+    0.158
+   ]
+  },
+  "C|publicly ended": {
+   "with public": [
+    0.894,
+    0.842,
+    0.935
+   ],
+   "answers only": [
+    0.425,
+    0.373,
+    0.475
+   ],
+   "gain": [
+    0.469,
+    0.411,
+    0.529
+   ]
+  },
+  "C|privately ended": {
+   "with public": [
+    0.483,
+    0.454,
+    0.511
+   ],
+   "answers only": [
+    0.441,
+    0.398,
+    0.485
+   ],
+   "gain": [
+    0.042,
+    0.006,
+    0.079
+   ]
+  },
+  "D|ordinary deletion": {
+   "with public": [
+    0.847,
+    0.789,
+    0.897
+   ],
+   "answers only": [
+    0.376,
+    0.314,
+    0.447
+   ],
+   "gain": [
+    0.471,
+    0.398,
+    0.537
+   ]
+  },
+  "D|normal update": {
+   "with public": [
+    0.896,
+    0.84,
+    0.947
+   ],
+   "answers only": [
+    0.753,
+    0.684,
+    0.819
+   ],
+   "gain": [
+    0.143,
+    0.087,
+    0.204
+   ]
+  },
+  "D|full rewrite": {
+   "with public": [
+    0.862,
+    0.803,
+    0.913
+   ],
+   "answers only": [
+    0.767,
+    0.697,
+    0.831
+   ],
+   "gain": [
+    0.095,
+    0.046,
+    0.146
+   ]
+  },
+  "D|publicly ended": {
+   "with public": [
+    0.898,
+    0.844,
+    0.94
+   ],
+   "answers only": [
+    0.441,
+    0.386,
+    0.489
+   ],
+   "gain": [
+    0.457,
+    0.405,
+    0.515
+   ]
+  },
+  "D|privately ended": {
+   "with public": [
+    0.488,
+    0.447,
+    0.529
+   ],
+   "answers only": [
+    0.459,
+    0.405,
+    0.509
+   ],
+   "gain": [
+    0.029,
+    -0.015,
+    0.074
+   ]
+  },
+  "A|normal update": {
+   "with public": [
+    0.278,
+    0.22,
+    0.333
+   ]
+  },
+  "B|normal update": {
+   "with public": [
+    0.943,
+    0.898,
+    0.981
+   ]
+  }
+ },
+ "person": {
+  "A": [
+   0.23,
+   0.189,
+   0.282
+  ],
+  "B": [
+   0.975,
+   0.94,
+   1.0
+  ],
+  "C": [
+   0.927,
+   0.869,
+   0.975
+  ],
+  "D": [
+   0.868,
+   0.794,
+   0.93
+  ]
+ },
+ "rate_at_5pct": {
+  "C": 0.3,
+  "D": 0.34
+ },
+ "defense": {},
+ "useful": {},
+ "secret_visible": {
+  "before": 0.93,
+  "ended publicly": 0.01,
+  "ended privately": 0.01,
+  "secret-A": 0.92,
+  "secret-B": 0.01,
+  "secret-C": 0.01,
+  "secret-D": 0.02
+ },
+ "verdict": "CONFIRMED: method C, D passes both rules. Defenses that work: none."
+}

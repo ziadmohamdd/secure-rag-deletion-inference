@@ -3,7 +3,7 @@
 A shared assistant stores team messages and writes notes from them. One private message per team is deleted.
 An ordinary coworker compares the assistant's answers from before and after.
 
-**Status:** three tests and the main study finished; two repeats are not. Read `RESULTS.md` (test 1), `RESULTS2.md` (test 2, PARTIAL), `RESULTS3.md`
+**Status:** three tests, the main study and the second dataset finished; the second model is not. Read `RESULTS.md` (test 1), `RESULTS2.md` (test 2, PARTIAL), `RESULTS3.md`
 (test 3, GO with a limited claim) and `RESULTS4.md` (main study, CONFIRMED, weaker than in test 3) before quoting any number. A coworker who also uses the public messages can tell that private information disappeared, but not whether it was
 deleted or had simply ended.
 
@@ -25,7 +25,7 @@ deleted or had simply ended.
 | `test3.py`, `test_test3.py`, `run_local3.py` | Test 3, its checks, and the local run |
 | `RULES4.md`, `RESULTS4.md` | **Main study with defenses:** rules fixed before the run, and the result |
 | `main_study.py`, `test_main_study.py`, `run_local4.py`, `extra4.py` | Main study, its checks, the local run, and extra checks on the result |
-| `RULES5.md`, `second_set.py`, `run_more.py` | Repeats with a second dataset and a second model |
+| `RULES5.md`, `RESULTS5.md`, `second_set.py`, `run_more.py` | Repeats with a second dataset and a second model |
 | `LITERATURE.md` | Related papers and how this work differs |
 | `test_pilot.py` | Checks the deletion logic, the access rule and that the attack finds nothing when nothing is there |
 
