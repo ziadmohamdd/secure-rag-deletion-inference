@@ -1,0 +1,6 @@
+{
+ "model": "Qwen/Qwen3-4B-GGUF Q4_K_M",
+ "ollama": "0.40.25",
+ "context": 1536,
+ "minutes_this_session": 472.1
+}

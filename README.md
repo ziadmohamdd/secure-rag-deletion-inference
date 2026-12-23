@@ -3,8 +3,9 @@
 Data Security course project. When someone deletes a private message from a shared AI assistant, can a coworker
 compare the assistant's answers from before and after, and work out that something was deleted?
 
-**Status:** three pilot tests finished. In the third, a coworker who also read the team's public messages could tell that private information
-had disappeared, but not whether it was deleted or had simply ended. Fictional teams, one small model. See `secure-rag-pilot/RESULTS3.md`.
+**Status:** the main study (200 fictional teams, one small model) confirmed the pilot result. A coworker who also read the team's public messages
+can tell better than by guessing that private information disappeared (AUC about 0.8), but not whether it was deleted or had simply ended.
+Repeats with a second dataset and a second model are not finished. See `secure-rag-pilot/RESULTS4.md`.
 The files in `secure-rag-pilot/results/` named `stand-in` come from a pipeline check and are not evidence.
 
 | Folder | Contents |
