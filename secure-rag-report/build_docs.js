@@ -28,14 +28,14 @@ function kit(font, size) {
     },
     gap: () => new D.Paragraph({ children: [], spacing: { after: 80 } }),
   };
-  k.save = (file, title, kids) => {
+  k.save = (file, title, kids, dir = __dirname) => {
     const head = (s, b, a) => ({ run: { font, size: s, bold: true, color: "000000" }, paragraph: { spacing: { before: b, after: a }, keepNext: true } });
     const num = (reference, format, text) => ({ reference, levels: [{ level: 0, format, text, alignment: D.AlignmentType.LEFT, style: { paragraph: { indent: { left: 500, hanging: 300 } } } }] });
-    const doc = new D.Document({ creator: "Ziad Elsayed Fouad", title, numbering: { config: [num("b", D.LevelFormat.BULLET, "\u2022"), ...["n1", "n2", "n3"].map(r => num(r, D.LevelFormat.DECIMAL, "%1."))] },
+    const doc = new D.Document({ creator: "Ziad Elsayed Fouad", title, numbering: { config: [num("b", D.LevelFormat.BULLET, "\u2022"), ...["n1", "n2", "n3", "n4", "n5"].map(r => num(r, D.LevelFormat.DECIMAL, "%1."))] },
       styles: { default: { document: { run: { font, size, color: "000000" } }, title: { ...head(36, 0, 120) }, heading1: head(size + 6, 300, 110), heading2: head(size + 1, 200, 80) } },
       sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1440, bottom: 1300, left: 1440, right: 1440 } } },
         footers: { default: new D.Footer({ children: [new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [new D.TextRun({ children: [D.PageNumber.CURRENT], size: 18 })] })] }) }, children: kids.flat() }] });
-    return D.Packer.toBuffer(doc).then(b => { fs.writeFileSync(path.join(__dirname, file), b); console.log(file); });
+    return D.Packer.toBuffer(doc).then(b => { fs.writeFileSync(path.join(dir, file), b); console.log(file); });
   };
   return k;
 }
@@ -196,4 +196,5 @@ const paper = [
   a.p(`Code, rules, saved answers and results: ${REPO} [private; make public or anonymize before submission]. An AI assistant (Claude, by Anthropic) was used to help develop the idea, write code, run experiments and draft the text. [Check the venue's policy.]`),
   a.h("References"), ...refs(a)];
 
-r.save("Secure_RAG_Report.docx", "Can Deleting a Secret Reveal It?", report).then(() => a.save("Secure_RAG_Paper_Draft.docx", "Silence After Deletion", paper));
+module.exports = { kit, Q, S, G, n2, ci, pc, attackTable, defTable, F1, F2, REFS, refs, REPO, W };   // reused by ../secure-rag-guides/build_guides.js
+if (require.main === module) r.save("Secure_RAG_Report.docx", "Can Deleting a Secret Reveal It?", report).then(() => a.save("Secure_RAG_Paper_Draft.docx", "Silence After Deletion", paper));
