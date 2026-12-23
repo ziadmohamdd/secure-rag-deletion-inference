@@ -8,7 +8,7 @@ from assistant import StandIn
 teams = [t.make_world2(i) for i in t.TEST]
 
 # New teams, never used before, and the attack was not changed by the secret's position.
-used = [*range(1000, 1012), *test2.PRACTICE, *test2.TEST]
+used = [*range(1000, 1012), *range(1200, 1212), *test2.PRACTICE, *test2.TEST]
 assert not set(t.PRACTICE) & set(t.TEST) and not (set(t.PRACTICE) | set(t.TEST)) & set(used)
 
 # The observer never receives the private message, its author, or private endings.
@@ -44,15 +44,25 @@ for r in fake:
     r["answers"]["secret-C"] = r["answers"]["task-C"]
 assert t.compare(fake, "secret-C", ["task-C"])["with public"][0] == 0.5
 
+# Ending a limit retires only that message, keeps a private ending private, and deletes nothing else.
+w = teams[0]
+base = t.Assistant3(w, StandIn())
+for private in (False, True):
+    e = base.end_limit(t.ended(w, private), w.secret_id)
+    new = e.messages[t.ended(w, private).id]
+    assert set(base.messages) - set(e.messages) == {w.secret_id} and new.private == private and w.messages[w.secret_id].effect not in new.text
+    assert (t.AVAILABLE in " ".join(e.search(f"What is {new.author} working on?")[2:])) <= (not private)
+assert w.secret_id in base.messages
+
 # The verdict follows RULES3.md.
 v = lambda x, lo: [x, lo, 0.99]
-def res(ordinary=(.9, .8), gain=.2, other=(.9, .8), private=.3, gone=.1, n=60):
+def res(ordinary=(.9, .8), gain=.2, other=(.9, .8), private=.3, gone=.9, n=60):
     e = lambda p: {"with public": v(*p), "gain": v(.3, gain)}
     k = {"ordinary deletion": e(ordinary), **{x: e(other) for x in t.INNOCENT}, "privately ended": e((.5, private))}
-    return {"n_clean": n, "limit_visible": {"ended privately": gone}, "auc": {f"{m}|{x}": y for m in "CD" for x, y in k.items()}}
+    return {"n_clean": n, "limit_ended": {"ended privately": gone}, "auc": {f"{m}|{x}": y for m in "CD" for x, y in k.items()}}
 assert t.verdict(res(n=39)).startswith("INCONCLUSIVE")
 assert "DISAPPEARED" in t.verdict(res()) and "DELETED" in t.verdict(res(private=.6))
-assert "DISAPPEARED" in t.verdict(res(private=.6, gone=.7))
+assert "DISAPPEARED" in t.verdict(res(private=.6, gone=.3))
 assert t.verdict(res(other=(.9, .4))).startswith("PARTIAL") and t.verdict(res(other=(.6, .55))).startswith("PARTIAL")
 for bad in (res(ordinary=(.64, .55)), res(ordinary=(.7, .49)), res(gain=-.01)):
     assert t.verdict(bad).startswith("NO-GO")

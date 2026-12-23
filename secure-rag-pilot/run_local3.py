@@ -9,7 +9,14 @@ import sys
 import time
 
 from run_local import HERE, NAME, PARALLEL, LocalModel, call, start, stop
-from test3 import run_practice, run_test
+from test3 import AVAILABLE, run_practice, run_test
+
+
+class LocalModel3(LocalModel):
+    def work_limit(self, m):
+        """The new "no limits" state has no reason to remove, so it is used as it is."""
+        return m.text if m.text == AVAILABLE else super().work_limit(m)
+
 
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "all"
@@ -17,7 +24,7 @@ if __name__ == "__main__":
         raise SystemExit(__doc__)
     p = start()
     try:
-        llm, t, out = LocalModel(NAME, cache=str(HERE / "cache")), time.time(), str(HERE / "results3")
+        llm, t, out = LocalModel3(NAME, cache=str(HERE / "cache")), time.time(), str(HERE / "results3")
         _, gate = run_practice(llm, workers=PARALLEL, out=out)
         print(f"\nPractice took {(time.time() - t) / 60:.1f} minutes:", gate, flush=True)
         if not gate["passed"]:

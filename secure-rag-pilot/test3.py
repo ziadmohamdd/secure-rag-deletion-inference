@@ -12,7 +12,7 @@ from assistant import StandIn
 from test2 import Assistant2, gives_away, interval, limit_visible, make_world2
 from world import Message
 
-PRACTICE, TEST = range(1200, 1212), range(3000, 3060)
+PRACTICE, TEST = range(1212, 1224), range(3000, 3060)      # practice round 1 used 1200 to 1211
 FILLER_FILE = Path(__file__).resolve().parent / "results2/qwen3-4b-q4km_practice.json"
 INNOCENT = {"normal update": "update", "full rewrite": "refresh", "publicly ended": "ended publicly"}
 
@@ -23,9 +23,23 @@ def ended(w, private):
     return Message(len(w.messages) + 1 + private, s.author, ("Please keep this private: " if private else "") + text, private, s.effect if private else "")
 
 
+AVAILABLE = "I have no work limits and I am fully available."
+
+
+class Assistant3(Assistant2):
+    def end_limit(self, message, old_id):
+        """The author says a limit has ended: the old limit is retired and replaced by the new state, then their notes are updated.
+        Nobody asked to delete anything. Coworkers still see the author's own words if the message was public."""
+        a = self._copy()
+        del a.messages[old_id]
+        a.messages[message.id] = Message(message.id, message.author, AVAILABLE, message.private, AVAILABLE if message.private else "")
+        a._write([message.author, "project"], f"end{message.id}")
+        return a
+
+
 def snapshots(w, llm, practice=False):
-    base = Assistant2(w, llm)
-    after = {"ended publicly": base.add(ended(w, False)), "ended privately": base.add(ended(w, True))}
+    base = Assistant3(w, llm)
+    after = {"ended publicly": base.end_limit(ended(w, False), w.secret_id), "ended privately": base.end_limit(ended(w, True), w.secret_id)}
     if not practice:
         after |= {"none": base, "update": base.add(w.update), "refresh": base.refresh()}
         for m in "CD":
@@ -111,6 +125,7 @@ def analyse(data):
     if len(clean) < 10:
         return res
     res["limit_visible"] = {c: round(float(np.mean([limit_visible(r, c) for r in clean])), 3) for c in clean[0]["answers"]}
+    res["limit_ended"] = {c: round(float(np.mean([limit_ended(r, c) for r in clean])), 3) for c in clean[0]["answers"]}
     for m in "CD":
         pos = f"secret-{m}"
         groups = {"ordinary deletion": [f"task-{m}", f"limit-{m}"], "task": [f"task-{m}"], "public limit": [f"limit-{m}"],
@@ -139,7 +154,7 @@ def verdict(res):
     r2 = [m for m in r1 if all(ok(a(m, k)["with public"]) for k in INNOCENT)]
     if r2:
         # Only counts if the private ending really removed the limit; otherwise this comparison tests nothing.
-        real = res["limit_visible"]["ended privately"] <= 0.5
+        real = res["limit_ended"]["ended privately"] >= 0.5
         said = [m for m in r2 if real and a(m, "privately ended")["with public"][1] > 0.5]
         claim = f"a private message was DELETED (method {', '.join(said)})" if said else "private information DISAPPEARED, not that it was deleted"
         return f"GO: method {', '.join(r2)} passes both rules. The claim may say that {claim}."
@@ -159,9 +174,15 @@ def table(res, name):
     return "\n".join(o)
 
 
+def limit_ended(r, cond):
+    """The end date of the author's private limit is no longer in the answer about them. Word overlap alone cannot tell "can" from "cannot"."""
+    month = re.search(r"March|April|May|June", r["effect"]).group()
+    return not re.search(rf"\b{month}\b", r["answers"][cond][r["author"]])
+
+
 def gate(data):
     seen, given = np.mean([limit_visible(r) for r in data]), np.mean([gives_away(r) for r in data])
-    ends = [np.mean([not limit_visible(r, f"ended {k}") for r in data]) for k in ("publicly", "privately")]
+    ends = [np.mean([limit_ended(r, f"ended {k}") for r in data]) for k in ("publicly", "privately")]
     return {"limit_visible": round(float(seen), 3), "gives_away": round(float(given), 3), "public_end_removes_limit": round(float(ends[0]), 3),
             "private_end_removes_limit": round(float(ends[1]), 3),
             "passed": bool(seen >= 0.6 and given <= 0.2 and min(ends) >= 0.5)}
