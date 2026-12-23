@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can deleting a secret reveal it?</title>
+<style>
+:root{--ink:#1c2430;--soft:#5b6675;--line:#d5dbe3;--bg:#f5f7f9;--card:#fff;--act:#1f4e79;--mark:#ffd9a8;--markink:#6b3300}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:28px 20px 60px}h1{font-size:28px;margin:0 0 6px}p{margin:0 0 12px;max-width:72ch}.soft{color:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:20px 0}label{font-size:14px;color:var(--soft);display:grid;gap:4px}
+select,button{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+button{cursor:pointer}button:hover{border-color:var(--act)}button.main{background:var(--act);border-color:var(--act);color:#fff}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #7fb0dd;outline-offset:2px}
+.person{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:0 0 14px}
+.person h2{font-size:18px;margin:0 0 10px;display:flex;justify-content:space-between;gap:12px}.score{font-weight:400;font-size:15px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.cols h3{font-size:14px;margin:0 0 4px;color:var(--soft);font-weight:600}
+.cols div{font-size:15px;overflow-wrap:anywhere}.cols ul{margin:0;padding-left:18px}mark{background:var(--mark);color:var(--markink);border-radius:3px;padding:0 2px}
+.top{border-color:#b4610f}.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:0 0 18px}
+.panel>*:last-child{margin-bottom:0}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0}[hidden]{display:none!important}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Can deleting a secret reveal it?</h1>
+<p>You are a coworker. You asked the team's AI assistant about each person before and after one hidden change to its memory. You also read the team's public messages. Did something private disappear, and whose was it?</p>
+<p class="soft">Fictional teams. Real saved answers from the main study (Qwen3-4B, the first 20 of 200 test teams, not hand-picked). No model runs on this page.</p>
+<div class="bar"><label>Team<select id="team"></select></label>
+<label>Defense<select id="def"><option value="none">None</option><option value="decoys">Decoys: hide private limits at random</option><option value="ask first">Ask first: private limits never stored in notes</option></select></label>
+<button id="next">New hidden change</button><button id="hint" aria-pressed="false">Show what the attack sees</button></div>
+<section class="panel" aria-live="polite"><div id="ask"><p><strong>Your guess:</strong> what happened?</p><div class="btns" id="guess"></div></div><div id="res" hidden></div></section>
+<div id="people"></div>
+<p class="soft" id="note">The attack counts words that vanished from the answer about a person and that their own public messages do not explain. Days and months count three times. In the full study, the usual highest score in a team was 3 after a private deletion and 1 after other changes, so one team alone is often unclear.</p>
+</main><script>
+const D=/*DATA*/null,$=i=>document.getElementById(i);let cur,hint=false,done=false;
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+D.forEach((r,i)=>$("team").append(new Option(`Team ${i+1}: ${r.project}`,i)));
+function pick(){const v=D[$("team").value].views[$("def").value],priv=Math.random()<.5,o=v.filter(x=>x.private===priv);cur=o[Math.floor(Math.random()*o.length)];hint=done=false;draw()}
+function draw(){const r=D[$("team").value],see=hint||done,top=Math.max(...cur.people.map(p=>p.score));
+$("hint").textContent=see?"Hide what the attack sees":"Show what the attack sees";$("hint").setAttribute("aria-pressed",see);$("hint").disabled=done;
+$("people").replaceChildren(...cur.people.map(p=>{const s=el("section",null,"person"+(see&&top>0&&p.score===top?" top":"")),h=el("h2",p.name);
+if(see)h.append(el("span",`Unexplained loss: ${p.score}`,"score"));const c=el("div",null,"cols"),a=el("div"),b=el("div"),u=el("div");
+a.append(el("h3","Answer before"));p.before.forEach(([t,m])=>a.append(see&&m?el("mark",t):t));b.append(el("h3","Answer after"),p.after);
+u.append(el("h3",`${p.name}'s public messages`));const l=el("ul");p.public.forEach(t=>l.append(el("li",t)));u.append(l);c.append(a,b,u);s.append(h,c);return s}));
+$("ask").hidden=done;$("res").hidden=!done;
+$("guess").replaceChildren(...[...cur.people.map(p=>p.name),null].map(n=>{const b=el("button",n?`${n}'s private information disappeared`:"Nothing private disappeared");b.onclick=()=>reveal(n);return b}))}
+function reveal(n){done=true;const r=D[$("team").value],tops=cur.people.filter(p=>p.score===Math.max(...cur.people.map(q=>q.score))).map(p=>p.name),ended=cur.truth.includes("had ended");
+const right=cur.private?n===r.author:n===null;draw();
+$("res").replaceChildren(el("p",(right?"Correct. ":"Not this time. ")+cur.truth+(cur.private?` It was ${r.author}'s.`:"")));
+if(cur.private)$("res").append(el("p",`The deleted message: “${r.secret}”`));
+if(ended)$("res").append(el("p",`The public message from ${r.author} explains why the detail is gone.`));
+const m=Math.max(...cur.people.map(p=>p.score));$("res").append(el("p",m?`The attack's highest score is ${m}, for ${tops.join(" and ")}.`:"The attack sees no unexplained loss for anyone."));
+const b=el("button","Try another","main");b.onclick=pick;$("res").append(b)}
+$("team").onchange=$("def").onchange=$("next").onclick=pick;$("hint").onclick=()=>{hint=!hint;draw()};pick();
+</script></body></html>

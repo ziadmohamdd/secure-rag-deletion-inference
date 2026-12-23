@@ -26,6 +26,7 @@ deleted or had simply ended.
 | `RULES4.md`, `RESULTS4.md` | **Main study with defenses:** rules fixed before the run, and the result |
 | `main_study.py`, `test_main_study.py`, `run_local4.py`, `extra4.py` | Main study, its checks, the local run, and extra checks on the result |
 | `RULES5.md`, `RESULTS5.md`, `second_set.py`, `run_more.py` | Repeats with a second dataset and a second model |
+| `demo/index.html`, `build_demo.py` | Offline demo with saved answers from the main study; open the page in a browser |
 | `LITERATURE.md` | Related papers and how this work differs |
 | `test_pilot.py` | Checks the deletion logic, the access rule and that the attack finds nothing when nothing is there |
 
