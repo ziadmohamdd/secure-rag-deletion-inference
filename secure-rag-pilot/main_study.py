@@ -227,7 +227,7 @@ def analyse(data):
 
 
 def verdict(res):
-    if res["n_clean"] < 120:
+    if res["n_clean"] < 0.6 * res.get("n", 200):      # 120 of 200, or 60 of 100
         return f"INCONCLUSIVE: only {res['n_clean']} usable teams."
     ok = lambda v: v[0] >= 0.65 and v[1] > 0.5
     a = lambda m, k: res["attack"][f"{m}|{k}"]
