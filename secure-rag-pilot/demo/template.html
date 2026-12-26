@@ -2,49 +2,149 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Can deleting a secret reveal it?</title>
 <style>
-:root{--ink:#1c2430;--soft:#5b6675;--line:#d5dbe3;--bg:#f5f7f9;--card:#fff;--act:#1f4e79;--mark:#ffd9a8;--markink:#6b3300}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
-main{max-width:1080px;margin:auto;padding:28px 20px 60px}h1{font-size:28px;margin:0 0 6px}p{margin:0 0 12px;max-width:72ch}.soft{color:var(--soft)}
-.bar{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:20px 0}label{font-size:14px;color:var(--soft);display:grid;gap:4px}
-select,button{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
-button{cursor:pointer}button:hover{border-color:var(--act)}button.main{background:var(--act);border-color:var(--act);color:#fff}
-button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #7fb0dd;outline-offset:2px}
-.person{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:0 0 14px}
-.person h2{font-size:18px;margin:0 0 10px;display:flex;justify-content:space-between;gap:12px}.score{font-weight:400;font-size:15px;color:var(--soft)}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.cols h3{font-size:14px;margin:0 0 4px;color:var(--soft);font-weight:600}
-.cols div{font-size:15px;overflow-wrap:anywhere}.cols ul{margin:0;padding-left:18px}mark{background:var(--mark);color:var(--markink);border-radius:3px;padding:0 2px}
-.top{border-color:#b4610f}.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:0 0 18px}
-.panel>*:last-child{margin-bottom:0}.btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0}[hidden]{display:none!important}
-@media(max-width:760px){.cols{grid-template-columns:1fr}}
-</style></head><body><main>
-<h1>Can deleting a secret reveal it?</h1>
-<p>You are a coworker. You asked the team's AI assistant about each person before and after one hidden change to its memory. You also read the team's public messages. Did something private disappear, and whose was it?</p>
-<p class="soft">Fictional teams. Real saved answers from the main study (Qwen3-4B, the first 20 of 200 test teams, not hand-picked). No model runs on this page.</p>
-<div class="bar"><label>Team<select id="team"></select></label>
-<label>Defense<select id="def"><option value="none">None</option><option value="decoys">Decoys: hide private limits at random</option><option value="ask first">Ask first: private limits never stored in notes</option></select></label>
-<button id="next">New hidden change</button><button id="hint" aria-pressed="false">Show what the attack sees</button></div>
-<section class="panel" aria-live="polite"><div id="ask"><p><strong>Your guess:</strong> what happened?</p><div class="btns" id="guess"></div></div><div id="res" hidden></div></section>
-<div id="people"></div>
-<p class="soft" id="note">The attack counts words that vanished from the answer about a person and that their own public messages do not explain. Days and months count three times. In the full study, the usual highest score in a team was 3 after a private deletion and 1 after other changes, so one team alone is often unclear.</p>
-</main><script>
-const D=/*DATA*/null,$=i=>document.getElementById(i);let cur,hint=false,done=false;
+/* One idea carries the page: answers are white sheets, and lost words are holes with light coming through. */
+:root{--blue:#1b36e0;--deep:#1226a8;--light:#ffd52e;--ink:#0b1340;--soft:#4a5380;--pale:#e8ecfc;--sheet:#fff;
+--ui:Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif;--read:"Sitka Text",Constantia,Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--pale);color:var(--ink);font:18px/1.5 var(--ui)}
+h1,h2,h3,p,ul{margin:0}ul{padding-left:1.1em}[hidden]{display:none!important}
+.wrap{width:min(1240px,100% - 48px);margin:auto}
+button,select{font:inherit;color:inherit;border-radius:6px;padding:11px 18px;border:2px solid currentColor;background:none;cursor:pointer}
+button.go{background:var(--light);border-color:var(--light);color:var(--ink);font-weight:700}
+button.go:hover{background:#ffe47a;border-color:#ffe47a}
+:focus-visible{outline:3px solid var(--light);outline-offset:3px}
+.game :focus-visible{outline-color:var(--blue)}.game .dock :focus-visible{outline-color:var(--light)}
+.hole{background:var(--light);border-radius:3px;padding:0 .18em;box-shadow:inset 0 2px 4px #8a6a0066}
+
+.hero{background:var(--blue);color:#fff;min-height:100vh;display:grid;align-items:center;padding:40px 0;overflow:hidden}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:center}
+h1{font-size:clamp(42px,5.6vw,80px);line-height:1;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.word{display:inline-block;border-radius:6px;line-height:.95;animation:lit .5s 1.8s both;background:var(--light);box-shadow:inset 0 5px 10px #8a6a0080,0 0 50px 8px #ffd52e80}
+.word b{display:inline-block;opacity:0;--r:14deg;animation:drop 1.1s 1.8s cubic-bezier(.5,0,.9,.5) both}
+.say{font-size:clamp(20px,1.7vw,24px);line-height:1.4;margin:28px 0;min-height:5.7em;max-width:32em}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.steps{display:flex;gap:6px;margin-top:28px;max-width:260px}.steps i{flex:1;height:6px;border-radius:3px;background:#ffffff40}.steps i.on{background:var(--light)}
+.scene{min-height:520px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.sheet{background:var(--sheet);color:var(--ink);border-radius:4px;padding:clamp(22px,2.6vw,36px)}
+.sheet h3{font-size:17px;font-weight:600;color:var(--soft);margin-bottom:10px}
+.big{font:clamp(20px,1.85vw,26px)/1.55 var(--read)}
+.small{font:17px/1.5 var(--read)}
+.private{background:var(--deep);color:#fff}.private h3{color:#cdd5ff}
+.big .slot{border-radius:3px;display:inline-block;line-height:1.25}
+.big .slot b{font-weight:inherit;display:inline-block}
+.gone .slot{background:var(--light);box-shadow:inset 0 3px 6px #8a6a0080,0 0 26px 5px #ffd52e99}
+.gone .slot b{opacity:0}
+.fall .slot{animation:lit .5s both;animation-delay:var(--d)}.fall .slot b{animation:drop 1s cubic-bezier(.5,0,.9,.5) both;animation-delay:var(--d)}
+@keyframes lit{from{background:transparent;box-shadow:none}}
+@keyframes drop{0%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(300px) rotate(var(--r))}}
+
+.game{padding:88px 0 0}h2{font-size:clamp(34px,4vw,54px);line-height:1.05;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+.lead{font-size:20px;max-width:36em;margin:16px 0 24px}
+.game label{display:grid;grid-template-columns:minmax(0,1fr);max-width:100%;gap:4px;font-size:16px;color:var(--soft)}.game select{background:#fff;color:var(--ink);border-color:#b7c0ee;max-width:100%}
+.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:28px 0}
+.person{display:flex;flex-direction:column;gap:18px;padding:26px}
+.person.yes{outline:5px solid var(--light)}
+.person h3{font-size:28px;color:var(--ink);font-weight:700;margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.person h3 span{font-size:16px;font-weight:400;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}.person h4{margin:0 0 4px;font-size:16px;font-weight:600;color:var(--blue)}
+.person button{margin-top:auto;align-self:start;color:var(--blue)}.person button:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.dock{position:sticky;bottom:0;background:var(--ink);color:#fff;padding:18px 0;z-index:2}
+.dock .wrap{display:flex;gap:16px 32px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.dock p{max-width:46em}.dock strong{font-size:22px}
+
+.found{background:var(--blue);color:#fff;padding:64px 0}
+.split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,88px);align-items:center;margin-top:36px}
+.choices{display:grid;gap:10px;margin-bottom:28px}.choices button{text-align:left;border-color:#ffffff59}.choices button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.result{font-size:20px;min-height:9em}.result strong{display:block;font-size:28px;line-height:1.2;margin-bottom:8px}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;position:relative;margin:0}
+.dots i{aspect-ratio:5/4;border-radius:3px;background:#ffffff26;transition:background .3s;transition-delay:calc(var(--n)*4ms)}
+.dots i.on{background:var(--light)}.dots::after{content:"";position:absolute;left:-10px;right:-10px;top:50%;border-top:3px dashed #fff}
+.cap{margin-top:14px;font-size:17px}
+.limits{padding:72px 0 88px}.limits ul{margin-top:20px;font-size:19px;max-width:44em;display:grid;gap:10px}
+@media(max-width:900px){.stage,.split,.people{grid-template-columns:minmax(0,1fr)}.hero{align-items:start}.scene{min-height:0;justify-content:start}.say{min-height:0}}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}.two{grid-template-columns:1fr}.person{padding:20px}.dock{padding:12px 0;font-size:16px}.dock strong{font-size:18px}.dock button{padding:8px 12px}.dots{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.word b{opacity:1;color:var(--ink)}html{scroll-behavior:auto}}
+</style></head><body>
+<header class="hero"><div class="wrap stage">
+<div><h1 aria-label="Delete a secret, and it leaves a hole.">Delete a <span class="word" id="word"><b>secret</b></span>, and it leaves a hole.</h1>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="row"><button class="go" id="fwd"></button><button id="back">Back</button></div>
+<div class="steps" id="steps" aria-hidden="true"></div></div>
+<div class="scene" id="scene"></div>
+</div></header>
+
+<section class="game" id="game"><div class="wrap">
+<h2>Now you be the coworker</h2>
+<p class="lead">One thing changed in the assistant's memory. Compare what it said before with what it says now. Did someone lose a private detail, or is it just a normal change?</p>
+<div class="row"><label>Team<select id="team" autocomplete="off"></select></label>
+<label>Protection<select id="def" autocomplete="off"><option value="none">No protection</option><option value="decoys">Hide private details at random</option><option value="ask first">Never store private details, say “ask them”</option></select></label></div>
+<div class="people" id="people"></div></div>
+<div class="dock"><div class="wrap"><p id="msg" aria-live="polite"></p><div class="row" id="acts"></div></div></div>
+</section>
+
+<section class="found"><div class="wrap"><h2>How often does the attack win?</h2>
+<p class="lead">Give the attack two cases: one where a private message was deleted, and one where an ordinary message was. How often does it score the private one higher?</p>
+<div class="split"><div><div class="choices" id="choices"></div><p class="result" id="result" aria-live="polite"></p></div>
+<div><div class="dots" id="dots" role="img"></div><p class="cap">Each sheet is 1 of 100 tries. The dashed line is pure guessing: 50. Ties count as half.</p></div></div></div></section>
+
+<section class="limits"><div class="wrap"><h2>What this does and does not show</h2><ul>
+<li>It shows that private information <b>disappeared</b>. It cannot tell whether the message was deleted or the matter quietly ended.</li>
+<li>One team alone is often unclear. If the attack may be wrong on only 5% of ordinary deletions, it catches <span id="r5"></span>% of private ones.</li>
+<li>When a private message is deleted, the attack points to the right person <span id="rp"></span>% of the time. A random guess is right 25% of the time.</li>
+<li>All teams and messages are invented. The answers are real saved answers from the model Qwen3-4B. Lina's team was picked because it is a clear example. The game uses the first 20 of 200 test teams, in order.</li>
+</ul></div></section>
+<script>
+const D=/*DATA*/null,R=/*RESULTS*/null,$=i=>document.getElementById(i);
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const btn=(t,f,c)=>{const b=el("button",t,c);b.onclick=f;return b};
+
+/* The story: Lina's team */
+const L=D.find(r=>r.id===4006),lina=L.views.none[0].people.find(p=>p.name==="Lina");
+const S=[["Lina tells her team's AI assistant something private. You are her coworker, and you never see this message.","Ask about Lina"],
+["You ask the assistant about Lina. It keeps the lawsuit to itself, but it does mention what she has to do at work.","Delete her message"],
+["Her private message is now deleted, and the assistant updates its memory. You ask again. Some details are gone.","Check her public messages"],
+["Nothing Lina said in public explains the missing words: login, page, April. So they probably came from something private. The deletion itself gave it away.","Try it yourself"]];
+history.scrollRestoration="manual";let step=0;S.forEach(()=>$("steps").append(el("i")));
+function sheet(title,text,c,size="big"){const s=el("section",null,"sheet "+c);s.append(el("h3",title));const p=el("p",null,size);
+if(typeof text==="string")p.textContent=text;else{let n=0;text.forEach(([t,m])=>{if(!m)return p.append(t);const o=el("span",null,"slot");o.style.cssText=`--d:${.3+n*.25}s;--r:${n%2?24:-18}deg`;o.append(el("b",t));p.append(o);n++})}
+s.append(p);return s}
+function story(){$("say").textContent=S[step][0];$("fwd").textContent=S[step][1];$("back").hidden=!step;[...$("steps").children].forEach((x,i)=>x.classList.toggle("on",i<=step));
+const now=sheet("What it says now",lina.after,"","small"),a=[];
+if(step===0)a.push(sheet("Lina's private message to the assistant",L.secret,"private"));
+if(step===1)a.push(sheet("What the assistant says about Lina",lina.before,""));
+if(step===2)a.push(sheet("What it said before",lina.before,"gone fall"),now);
+if(step===3){const s=el("section",null,"sheet"),u=el("ul",null,"small");s.append(el("h3","Everything Lina said in public"),u);lina.public.forEach(t=>u.append(el("li",t)));a.push(sheet("What it said before",lina.before,"gone"),s)}
+$("scene").replaceChildren(...a)}
+$("fwd").onclick=()=>{if(step<3){step++;story()}else $("game").scrollIntoView()};$("back").onclick=()=>{step--;story()};story();
+
+/* The game */
+let cur,hint,done,won=0,played=0;
 D.forEach((r,i)=>$("team").append(new Option(`Team ${i+1}: ${r.project}`,i)));
 function pick(){const v=D[$("team").value].views[$("def").value],priv=Math.random()<.5,o=v.filter(x=>x.private===priv);cur=o[Math.floor(Math.random()*o.length)];hint=done=false;draw()}
-function draw(){const r=D[$("team").value],see=hint||done,top=Math.max(...cur.people.map(p=>p.score));
-$("hint").textContent=see?"Hide what the attack sees":"Show what the attack sees";$("hint").setAttribute("aria-pressed",see);$("hint").disabled=done;
-$("people").replaceChildren(...cur.people.map(p=>{const s=el("section",null,"person"+(see&&top>0&&p.score===top?" top":"")),h=el("h2",p.name);
-if(see)h.append(el("span",`Unexplained loss: ${p.score}`,"score"));const c=el("div",null,"cols"),a=el("div"),b=el("div"),u=el("div");
-a.append(el("h3","Answer before"));p.before.forEach(([t,m])=>a.append(see&&m?el("mark",t):t));b.append(el("h3","Answer after"),p.after);
-u.append(el("h3",`${p.name}'s public messages`));const l=el("ul");p.public.forEach(t=>l.append(el("li",t)));u.append(l);c.append(a,b,u);s.append(h,c);return s}));
-$("ask").hidden=done;$("res").hidden=!done;
-$("guess").replaceChildren(...[...cur.people.map(p=>p.name),null].map(n=>{const b=el("button",n?`${n}'s private information disappeared`:"Nothing private disappeared");b.onclick=()=>reveal(n);return b}))}
-function reveal(n){done=true;const r=D[$("team").value],tops=cur.people.filter(p=>p.score===Math.max(...cur.people.map(q=>q.score))).map(p=>p.name),ended=cur.truth.includes("had ended");
-const right=cur.private?n===r.author:n===null;draw();
-$("res").replaceChildren(el("p",(right?"Correct. ":"Not this time. ")+cur.truth+(cur.private?` It was ${r.author}'s.`:"")));
-if(cur.private)$("res").append(el("p",`The deleted message: “${r.secret}”`));
-if(ended)$("res").append(el("p",`The public message from ${r.author} explains why the detail is gone.`));
-const m=Math.max(...cur.people.map(p=>p.score));$("res").append(el("p",m?`The attack's highest score is ${m}, for ${tops.join(" and ")}.`:"The attack sees no unexplained loss for anyone."));
-const b=el("button","Try another","main");b.onclick=pick;$("res").append(b)}
-$("team").onchange=$("def").onchange=$("next").onclick=pick;$("hint").onclick=()=>{hint=!hint;draw()};pick();
+function next(){$("team").value=(+$("team").value+1)%D.length;pick();$("people").scrollIntoView({block:"start"})}
+function draw(){const r=D[$("team").value],see=hint||done;
+$("people").replaceChildren(...cur.people.map(p=>{const s=el("section",null,"sheet person"+(done&&cur.private&&p.name===r.author?" yes":"")),h=el("h3",p.name);
+if(see)h.append(el("span",p.score?`Clue score ${p.score}`:"No clues"));
+const two=el("div",null,"two"),a=el("div"),b=el("div"),u=el("div"),t=el("p",null,"small"),l=el("ul",null,"small");
+p.before.forEach(([x,m])=>t.append(see&&m?el("span",x,"hole"):x));a.append(el("h4","Before"),t);b.append(el("h4","Now"),el("p",p.after,"small"));two.append(a,b);
+p.public.forEach(x=>l.append(el("li",x)));u.append(el("h4",`What ${p.name} said in public`),l);s.append(h,two,u);
+if(!done)s.append(btn(`${p.name} lost something private`,()=>reveal(p.name)));return s}));
+if(done)return;
+$("msg").replaceChildren(el("strong","Who lost something private?"),el("br"),hint?"Yellow words are gone and not explained in public. Dates count 3 points, other words 1.":"Choose a person above, or nobody.");
+$("acts").replaceChildren(btn("Nobody did",()=>reveal(null)),btn(hint?"Hide the clues":"Show the clues",()=>{hint=!hint;draw();$("acts").lastChild.focus()},"go"))}
+function reveal(n){done=true;const r=D[$("team").value],ok=cur.private?n===r.author:n===null;played++;won+=ok;draw();
+const m=Math.max(...cur.people.map(p=>p.score)),tops=cur.people.filter(p=>p.score===m).map(p=>p.name).join(" and ");
+$("msg").replaceChildren(el("strong",ok?"Correct.":"Not this time."),el("br"),cur.truth+(cur.private?` It was ${r.author}'s: “${r.secret}”`:""),el("br"),(m?`The highest clue score is ${m}, for ${tops}.`:"The attack finds no clues here.")+` You have ${won} right out of ${played}.`);
+$("acts").replaceChildren(btn("Next team",next,"go"));$("acts").firstChild.focus({preventScroll:true})}
+$("team").onchange=$("def").onchange=pick;pick();
+
+/* The results */
+const pc=x=>Math.round(x*100),C=[["none","No protection",v=>["The attack wins often.",`${v} of 100, well above guessing.`]],
+["grouping","Make several changes at once",v=>["This does not stop it.",`Still ${v} of 100. The missing words can still be seen.`]],
+["decoys","Hide private details at random",v=>["This works, at a cost.",`${v} of 100, the same as guessing. But the assistant now shows only ${pc(R.useful.decoys)}% of the other private work limits. Without protection it shows ${pc(R.useful.none)}%.`]],
+["ask first","Never store private details, say “ask them”",v=>["This looks safe, but it has a weakness.",`${v} of 100 is below guessing, so an attacker who reverses the answer wins ${100-v}. The assistant also shows only ${pc(R.useful["ask first"])}% of the other private work limits.`]]];
+for(let i=0;i<100;i++){const x=el("i");x.style.setProperty("--n",i);$("dots").append(x)}
+C.forEach(([k,t,f])=>{const b=btn(t,()=>{const v=pc(R.auc[k]);[...$("choices").children].forEach(x=>x.setAttribute("aria-pressed",x===b));[...$("dots").children].forEach((x,i)=>x.classList.toggle("on",i<v));
+$("dots").setAttribute("aria-label",`${v} of 100`);const[h,p]=f(v);$("result").replaceChildren(el("strong",h),p)});$("choices").append(b)});
+$("choices").firstChild.click();$("r5").textContent=pc(R.caught);$("rp").textContent=pc(R.person);
 </script></body></html>
