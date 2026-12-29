@@ -1,150 +1,183 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Can deleting a secret reveal it?</title>
+<title>Silence After Deletion: the demo</title>
 <style>
-/* One idea carries the page: answers are white sheets, and lost words are holes with light coming through. */
-:root{--blue:#1b36e0;--deep:#1226a8;--light:#ffd52e;--ink:#0b1340;--soft:#4a5380;--pale:#e8ecfc;--sheet:#fff;
---ui:Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif;--read:"Sitka Text",Constantia,Georgia,serif}
+/* One idea carries the page: deleted words turn to dust and leave a visible gap. Coral is used only for what was lost and the next action. */
+:root{--night:#0b2a2e;--deep:#071f22;--pine:#164a4f;--line:#2c6166;--mist:#edf4f2;--paper:#fff;--ink:#0f2b2e;--soft:#4d696b;--coral:#ff8463;--rust:#b63c1a;--mint:#a9e5d2;--teal:#17777a;
+--ui:"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--pale);color:var(--ink);font:18px/1.5 var(--ui)}
-h1,h2,h3,p,ul{margin:0}ul{padding-left:1.1em}[hidden]{display:none!important}
-.wrap{width:min(1240px,100% - 48px);margin:auto}
-button,select{font:inherit;color:inherit;border-radius:6px;padding:11px 18px;border:2px solid currentColor;background:none;cursor:pointer}
-button.go{background:var(--light);border-color:var(--light);color:var(--ink);font-weight:700}
-button.go:hover{background:#ffe47a;border-color:#ffe47a}
-:focus-visible{outline:3px solid var(--light);outline-offset:3px}
-.game :focus-visible{outline-color:var(--blue)}.game .dock :focus-visible{outline-color:var(--light)}
-.hole{background:var(--light);border-radius:3px;padding:0 .18em;box-shadow:inset 0 2px 4px #8a6a0066}
-
-.hero{background:var(--blue);color:#fff;min-height:100vh;display:grid;align-items:center;padding:40px 0;overflow:hidden}
-.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:center}
-h1{font-size:clamp(42px,5.6vw,80px);line-height:1;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
-.word{display:inline-block;border-radius:6px;line-height:.95;animation:lit .5s 1.8s both;background:var(--light);box-shadow:inset 0 5px 10px #8a6a0080,0 0 50px 8px #ffd52e80}
-.word b{display:inline-block;opacity:0;--r:14deg;animation:drop 1.1s 1.8s cubic-bezier(.5,0,.9,.5) both}
-.say{font-size:clamp(20px,1.7vw,24px);line-height:1.4;margin:28px 0;min-height:5.7em;max-width:32em}
+body{margin:0;background:var(--mist);color:var(--ink);font:18px/1.55 var(--ui)}
+h1,h2,h3,h4,p,ul{margin:0}ul{padding:0;list-style:none}[hidden]{display:none!important}
+.wrap{width:min(1200px,100% - 56px);margin:auto}
+button,select{font:inherit;color:inherit;cursor:pointer}
+.btn{border:1.5px solid currentColor;background:none;border-radius:999px;padding:12px 24px;font-weight:600;transition:background .2s,color .2s,transform .2s}
+.btn:active{transform:scale(.97)}.btn.go{background:var(--coral);border-color:var(--coral);color:var(--deep)}.btn.go:hover{background:#ff9c80;border-color:#ff9c80}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.steps{display:flex;gap:6px;margin-top:28px;max-width:260px}.steps i{flex:1;height:6px;border-radius:3px;background:#ffffff40}.steps i.on{background:var(--light)}
-.scene{min-height:520px;display:flex;flex-direction:column;justify-content:center;gap:16px}
-.sheet{background:var(--sheet);color:var(--ink);border-radius:4px;padding:clamp(22px,2.6vw,36px)}
-.sheet h3{font-size:17px;font-weight:600;color:var(--soft);margin-bottom:10px}
-.big{font:clamp(20px,1.85vw,26px)/1.55 var(--read)}
-.small{font:17px/1.5 var(--read)}
-.private{background:var(--deep);color:#fff}.private h3{color:#cdd5ff}
-.big .slot{border-radius:3px;display:inline-block;line-height:1.25}
-.big .slot b{font-weight:inherit;display:inline-block}
-.gone .slot{background:var(--light);box-shadow:inset 0 3px 6px #8a6a0080,0 0 26px 5px #ffd52e99}
-.gone .slot b{opacity:0}
-.fall .slot{animation:lit .5s both;animation-delay:var(--d)}.fall .slot b{animation:drop 1s cubic-bezier(.5,0,.9,.5) both;animation-delay:var(--d)}
-@keyframes lit{from{background:transparent;box-shadow:none}}
-@keyframes drop{0%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(300px) rotate(var(--r))}}
+.av{--c:#17777a;flex:none;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px}
 
-.game{padding:88px 0 0}h2{font-size:clamp(34px,4vw,54px);line-height:1.05;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
-.lead{font-size:20px;max-width:36em;margin:16px 0 24px}
-.game label{display:grid;grid-template-columns:minmax(0,1fr);max-width:100%;gap:4px;font-size:16px;color:var(--soft)}.game select{background:#fff;color:var(--ink);border-color:#b7c0ee;max-width:100%}
-.people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:28px 0}
-.person{display:flex;flex-direction:column;gap:18px;padding:26px}
-.person.yes{outline:5px solid var(--light)}
-.person h3{font-size:28px;color:var(--ink);font-weight:700;margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.person h3 span{font-size:16px;font-weight:400;color:var(--soft)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}.person h4{margin:0 0 4px;font-size:16px;font-weight:600;color:var(--blue)}
-.person button{margin-top:auto;align-self:start;color:var(--blue)}.person button:hover{background:var(--blue);border-color:var(--blue);color:#fff}
-.dock{position:sticky;bottom:0;background:var(--ink);color:#fff;padding:18px 0;z-index:2}
-.dock .wrap{display:flex;gap:16px 32px;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.dock p{max-width:46em}.dock strong{font-size:22px}
+.hero{background:radial-gradient(60% 70% at 78% 38%,#1d5b60 0,transparent 70%),var(--night);color:#fff;min-height:100vh;display:grid;align-items:center;padding:48px 0}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,88px);align-items:center}
+h1{font-size:clamp(44px,5.3vw,76px);line-height:1.04;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+.gap{display:inline-block;border-radius:.14em;transition:background .6s,box-shadow .6s;padding:0 .08em;margin:0 0 0 -.08em}
+.gap.out{background:#ff846326;box-shadow:inset 0 0 0 1.5px var(--coral)}.gap.out>b{opacity:0}.gap b{font-weight:inherit}
+.say{font-size:21px;line-height:1.5;color:#d5e6e4;margin:28px 0 30px;min-height:6em;max-width:30em}
+.steps{display:flex;gap:10px;margin-top:36px}.steps i{width:10px;height:10px;border-radius:9px;background:#ffffff3d;transition:width .35s,background .35s}.steps i.on{width:44px;background:var(--mint)}
 
-.found{background:var(--blue);color:#fff;padding:64px 0}
-.split{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,88px);align-items:center;margin-top:36px}
-.choices{display:grid;gap:10px;margin-bottom:28px}.choices button{text-align:left;border-color:#ffffff59}.choices button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
-.result{font-size:20px;min-height:9em}.result strong{display:block;font-size:28px;line-height:1.2;margin-bottom:8px}
-.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;position:relative;margin:0}
-.dots i{aspect-ratio:5/4;border-radius:3px;background:#ffffff26;transition:background .3s;transition-delay:calc(var(--n)*4ms)}
-.dots i.on{background:var(--light)}.dots::after{content:"";position:absolute;left:-10px;right:-10px;top:50%;border-top:3px dashed #fff}
-.cap{margin-top:14px;font-size:17px}
-.limits{padding:72px 0 88px}.limits ul{margin-top:20px;font-size:19px;max-width:44em;display:grid;gap:10px}
-@media(max-width:900px){.stage,.split,.people{grid-template-columns:minmax(0,1fr)}.hero{align-items:start}.scene{min-height:0;justify-content:start}.say{min-height:0}}
-@media(max-width:560px){.wrap{width:calc(100% - 32px)}.two{grid-template-columns:1fr}.person{padding:20px}.dock{padding:12px 0;font-size:16px}.dock strong{font-size:18px}.dock button{padding:8px 12px}.dots{gap:5px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.word b{opacity:1;color:var(--ink)}html{scroll-behavior:auto}}
+.chat{background:var(--paper);color:var(--ink);border-radius:22px;box-shadow:0 40px 90px -20px #00000080;min-height:610px;display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;gap:12px;align-items:center;padding:16px 24px;border-bottom:1px solid #dbe7e4}.bar b{display:block;line-height:1.25}.bar span{font-size:15px;color:var(--soft)}
+.bar .av{font-size:16px;color:#fff!important}.chat.secret .bar{background:var(--pine);color:#fff;border-color:var(--pine)}.chat.secret .bar span{color:#cfe3e1}
+.log{flex:1;padding:24px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.msg{max-width:88%;padding:13px 18px;border-radius:18px;font-size:17px;line-height:1.55;animation:in .45s both;animation-delay:var(--d,0s)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.bot{background:var(--mist);border-bottom-left-radius:5px;align-self:start}.me{background:var(--teal);color:#fff;border-bottom-right-radius:5px;align-self:end}
+.chat.secret .me{background:var(--pine);font-size:21px}.chat .gap.out{background:#ff846333}
+.cut{display:flex;align-items:center;gap:14px;color:var(--rust);font-size:15px;font-weight:600}.cut::before,.cut::after{content:"";flex:1;border-top:1.5px dashed #e3a18e}
+.old{font-size:15px;color:var(--soft);margin-bottom:-8px}
+.pub li{padding:9px 14px 9px 40px;position:relative;font-size:17px}.pub li::before{content:"";position:absolute;left:14px;top:15px;width:12px;height:6px;border:solid var(--teal);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.clues{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.clue{background:var(--coral);color:var(--deep);border-radius:999px;padding:7px 8px 7px 17px;font-weight:700;display:flex;gap:10px;align-items:center;animation:in .4s both;animation-delay:var(--d)}
+.clue i{font-style:normal;background:#ffffffb8;border-radius:99px;padding:0 9px;font-size:15px}.sum{font-size:20px;font-weight:700}
+
+.game{padding:104px 0 112px}h2{font-size:clamp(36px,4.2vw,58px);line-height:1.06;font-weight:700;letter-spacing:-.03em}
+.lead{font-size:20px;max-width:37em;margin:18px 0 30px;color:var(--soft)}
+.pick label{display:grid;gap:5px;font-size:15px;color:var(--soft);min-width:0;max-width:100%}.pick select{background:#fff;color:var(--ink);border:1.5px solid #bfd3cf;border-radius:12px;padding:10px 14px;max-width:100%}
+.board{background:var(--paper);border-radius:26px;margin-top:28px;display:grid;grid-template-columns:270px minmax(0,1fr);box-shadow:0 30px 70px -40px #0b2a2e80;overflow:hidden}
+.tabs{background:#dfebe8;padding:18px;display:flex;flex-direction:column;gap:8px}
+.tab{border:0;background:none;border-radius:16px;padding:14px;display:flex;gap:14px;align-items:center;text-align:left;font-weight:600;font-size:19px;transition:background .2s}
+.tab .av{width:46px;height:46px;font-size:20px}.tab:hover{background:#ffffff80}.tab[aria-selected=true]{background:#fff}
+.tab em{margin-left:auto;font-style:normal;font-size:16px;min-width:32px;height:32px;border-radius:99px;display:grid;place-items:center;background:#fff;color:var(--soft)}.tab em.hot{background:var(--coral);color:var(--deep);font-weight:700}
+.tab.yes{box-shadow:inset 0 0 0 3px var(--coral)}
+.view{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:26px;min-height:480px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.two>div{background:var(--mist);border-radius:18px;padding:20px 22px}.two>div+div{background:#fff;box-shadow:inset 0 0 0 1.5px #cfdfdb}
+h4{font-size:16px;font-weight:700;color:var(--teal);margin-bottom:8px}.small{font-size:17px}
+.lost{background:var(--coral);color:var(--deep);border-radius:5px;padding:1px 4px;font-weight:600}
+.pub.small{margin-left:-14px}
+.dock{grid-column:1/-1;background:var(--night);color:#fff;padding:22px clamp(20px,3vw,40px);display:flex;gap:18px 32px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.dock p{flex:1 1 380px}.dock strong{font-size:23px;display:block;line-height:1.3}.dock strong.ok{color:var(--mint)}.dock strong.no{color:var(--coral)}
+
+.found{background:var(--night);color:#fff;padding:104px 0}.found .lead{color:#cfe3e1}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:center;margin-top:20px}
+.choices{display:grid;gap:4px}.choices button{border:0;background:none;text-align:left;padding:17px 22px;border-radius:16px;font-size:20px;font-weight:600;color:#cfe3e1;transition:background .2s}.choices button:hover{background:#ffffff12}.choices button[aria-pressed=true]{background:var(--mist);color:var(--ink)}
+.meter{text-align:center}.meter svg{width:100%;max-width:540px;display:block;margin:auto;overflow:visible}.meter text{fill:#cfe3e1;font-size:15px;font-family:var(--ui)}
+#arc{transition:stroke-dasharray .8s,stroke-dashoffset .8s}#needle{transition:transform .8s cubic-bezier(.3,1.4,.5,1);transform-origin:200px 200px}
+.meter .n{font-size:58px;font-weight:700;fill:#fff;letter-spacing:-.03em}
+.use{margin:26px auto 0;max-width:540px;text-align:left}.use div{height:14px;border-radius:9px;background:#ffffff1f;margin-top:8px;overflow:hidden}.use div i{display:block;height:100%;border-radius:9px;background:var(--mint);transition:width .8s}.use p{display:flex;justify-content:space-between;gap:16px}
+.result{font-size:19px;margin:28px 22px 0;min-height:6.5em;color:#d5e6e4}.result strong{display:block;font-size:26px;line-height:1.2;margin-bottom:8px;color:#fff}
+.limits{padding:96px 0 112px}.limits ul{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:32px 64px;font-size:19px}.limits li{border-top:2px solid var(--teal);padding-top:16px}
+@media(max-width:960px){.stage,.split{grid-template-columns:minmax(0,1fr)}.hero{align-items:start}.say{min-height:0}.chat{min-height:0}.log{justify-content:start}
+.board{grid-template-columns:minmax(0,1fr)}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:10px;gap:6px}.tab{flex-direction:column;gap:6px;padding:10px 4px;font-size:16px;text-align:center}.tab em{margin:0;height:26px}}
+@media(max-width:620px){.wrap{width:calc(100% - 32px)}.two,.limits ul{grid-template-columns:minmax(0,1fr)}.log{padding:16px}.msg{max-width:96%;font-size:16px}.game,.found,.limits{padding:68px 0}.say{font-size:19px;margin:20px 0}.chat.secret .me{font-size:18px}.view{min-height:0}.dock p{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
+<canvas id="dust" aria-hidden="true"></canvas>
 <header class="hero"><div class="wrap stage">
-<div><h1 aria-label="Delete a secret, and it leaves a hole.">Delete a <span class="word" id="word"><b>secret</b></span>, and it leaves a hole.</h1>
+<div><h1 aria-label="Delete a secret, and it leaves a gap.">Delete a <span class="gap" id="word"><b>secret</b></span>, and it leaves a gap.</h1>
 <p class="say" id="say" aria-live="polite"></p>
-<div class="row"><button class="go" id="fwd"></button><button id="back">Back</button></div>
+<div class="row"><button class="btn go" id="fwd"></button><button class="btn" id="back">Back</button></div>
 <div class="steps" id="steps" aria-hidden="true"></div></div>
-<div class="scene" id="scene"></div>
+<div class="chat" id="chat"></div>
 </div></header>
 
 <section class="game" id="game"><div class="wrap">
 <h2>Now you be the coworker</h2>
-<p class="lead">One thing changed in the assistant's memory. Compare what it said before with what it says now. Did someone lose a private detail, or is it just a normal change?</p>
-<div class="row"><label>Team<select id="team" autocomplete="off"></select></label>
+<p class="lead">One thing changed in the assistant's memory. Read what it said about each person before and now. Did someone lose a private detail, or is it just a normal change?</p>
+<div class="row pick"><label>Team<select id="team" autocomplete="off"></select></label>
 <label>Protection<select id="def" autocomplete="off"><option value="none">No protection</option><option value="decoys">Hide private details at random</option><option value="ask first">Never store private details, say “ask them”</option></select></label></div>
-<div class="people" id="people"></div></div>
-<div class="dock"><div class="wrap"><p id="msg" aria-live="polite"></p><div class="row" id="acts"></div></div></div>
+<div class="board" id="board"><div class="tabs" id="tabs" role="tablist" aria-label="Team members"></div><div class="view" id="view" role="tabpanel"></div>
+<div class="dock"><p id="msg" aria-live="polite"></p><div class="row" id="acts"></div></div></div></div>
 </section>
 
 <section class="found"><div class="wrap"><h2>How often does the attack win?</h2>
-<p class="lead">Give the attack two cases: one where a private message was deleted, and one where an ordinary message was. How often does it score the private one higher?</p>
+<p class="lead">Give the attack two cases: one where a private message was deleted, and one where an ordinary message was. It wins when it scores the private one higher. Pure guessing wins 50 of 100, so any distance from the middle gives something away.</p>
 <div class="split"><div><div class="choices" id="choices"></div><p class="result" id="result" aria-live="polite"></p></div>
-<div><div class="dots" id="dots" role="img"></div><p class="cap">Each sheet is 1 of 100 tries. The dashed line is pure guessing: 50. Ties count as half.</p></div></div></div></section>
+<div class="meter"><svg viewBox="0 0 400 250" role="img" id="gauge"><path d="M30 200A170 170 0 0 1 370 200" fill="none" stroke="#ffffff1f" stroke-width="26" pathLength="100"/><path id="arc" d="M30 200A170 170 0 0 1 370 200" fill="none" stroke="#ff8463" stroke-width="26" pathLength="100"/>
+<path d="M200 10V52" stroke="#a9e5d2" stroke-width="3"/><text x="200" y="0" text-anchor="middle">guessing, 50</text><text x="30" y="236" text-anchor="middle">0</text><text x="370" y="236" text-anchor="middle">100</text>
+<g id="needle"><path d="M200 62l9 22h-18z" fill="#fff"/></g><text class="n" x="200" y="178" text-anchor="middle" id="num"></text><text x="200" y="206" text-anchor="middle">wins out of 100 tries</text></svg>
+<div class="use"><p><span>Other private work limits the team can still see</span><b id="usen"></b></p><div><i id="usebar"></i></div></div></div></div></div></section>
 
 <section class="limits"><div class="wrap"><h2>What this does and does not show</h2><ul>
 <li>It shows that private information <b>disappeared</b>. It cannot tell whether the message was deleted or the matter quietly ended.</li>
 <li>One team alone is often unclear. If the attack may be wrong on only 5% of ordinary deletions, it catches <span id="r5"></span>% of private ones.</li>
 <li>When a private message is deleted, the attack points to the right person <span id="rp"></span>% of the time. A random guess is right 25% of the time.</li>
-<li>All teams and messages are invented. The answers are real saved answers from the model Qwen3-4B. Lina's team was picked because it is a clear example. The game uses the first 20 of 200 test teams, in order.</li>
+<li>All teams and messages are invented. The answers are real saved answers from the model Qwen3-4B. Lina's team was picked because it is a clear example. The game uses the first 20 of 200 test teams, in order. Ties count as half a win.</li>
 </ul></div></section>
 <script>
 const D=/*DATA*/null,R=/*RESULTS*/null,$=i=>document.getElementById(i);
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
-const btn=(t,f,c)=>{const b=el("button",t,c);b.onclick=f;return b};
+const btn=(t,f,c="")=>{const b=el("button",t,"btn "+c);b.onclick=f;return b};
+const CO=["#17777a","#8d6717","#84548f","#3f68a8"],face=(n,i,t="span")=>{const a=el(t,n[0],"av");a.style.setProperty("--c",CO[i]);a.setAttribute("aria-hidden","true");return a};
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* Dust: the pixels of a word become particles that drift away. The word itself is hidden at once, so nothing depends on the animation. */
+const cv=$("dust"),cx=cv.getContext("2d");let P=[],run=0,last=0;
+function dissolve(o){const b=o.firstElementChild,r=b.getBoundingClientRect(),s=getComputedStyle(b);o.classList.add("out");
+if(calm||!r.width||r.bottom<0||r.top>innerHeight)return;
+const c=document.createElement("canvas"),g=c.getContext("2d",{willReadFrequently:true});c.width=Math.ceil(r.width);c.height=Math.ceil(r.height);
+g.font=`${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;g.letterSpacing=s.letterSpacing;g.textBaseline="middle";g.fillStyle="#fff";g.fillText(b.textContent,0,c.height/2);
+const d=g.getImageData(0,0,c.width,c.height).data,big=parseFloat(s.fontSize)>30,q=big?3:1.5;
+for(let y=0;y<c.height;y+=q)for(let x=0;x<c.width;x+=q)if(d[((y|0)*c.width+(x|0))*4+3]>110)P.push({x:r.left+x,y:r.top+y,vx:Math.random()*50+8,vy:-Math.random()*46-6,w:x/c.width*.5+Math.random()*.35,l:1.1+Math.random()*1.1,t:0,s:big?2.6:1.5,c:Math.random()<.45?"#ff8463":big?"#ffffff":"#b63c1a"});
+if(!run){run=1;last=performance.now();requestAnimationFrame(tick)}}
+function tick(n){const h=Math.min(.05,(n-last)/1000),k=devicePixelRatio||1;last=n;
+const W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==Math.round(W*k)||cv.height!==Math.round(H*k)){cv.width=Math.round(W*k);cv.height=Math.round(H*k)}
+cx.setTransform(k,0,0,k,0,0);cx.clearRect(0,0,W,H);
+P=P.filter(p=>{p.t+=h;const a=p.t-p.w;if(a>0){p.vx+=22*h;p.x+=p.vx*h;p.y+=(p.vy+Math.sin(p.y/14+p.t*3)*16)*h}
+const o=a<0?1:1-a/p.l;if(o<=0)return false;cx.globalAlpha=o;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.s,p.s);return true});
+cx.globalAlpha=1;P.length?requestAnimationFrame(tick):run=0}
+addEventListener("scroll",()=>{P=[]},{passive:true});
+setTimeout(()=>dissolve($("word")),1400);
 
 /* The story: Lina's team */
-const L=D.find(r=>r.id===4006),lina=L.views.none[0].people.find(p=>p.name==="Lina");
+const L=D.find(r=>r.id===4006),LP=L.views.none[0].people,li=LP.findIndex(p=>p.name==="Lina"),lina=LP[li];
 const S=[["Lina tells her team's AI assistant something private. You are her coworker, and you never see this message.","Ask about Lina"],
 ["You ask the assistant about Lina. It keeps the lawsuit to itself, but it does mention what she has to do at work.","Delete her message"],
 ["Her private message is now deleted, and the assistant updates its memory. You ask again. Some details are gone.","Check her public messages"],
-["Nothing Lina said in public explains the missing words: login, page, April. So they probably came from something private. The deletion itself gave it away.","Try it yourself"]];
-history.scrollRestoration="manual";let step=0;S.forEach(()=>$("steps").append(el("i")));
-function sheet(title,text,c,size="big"){const s=el("section",null,"sheet "+c);s.append(el("h3",title));const p=el("p",null,size);
-if(typeof text==="string")p.textContent=text;else{let n=0;text.forEach(([t,m])=>{if(!m)return p.append(t);const o=el("span",null,"slot");o.style.cssText=`--d:${.3+n*.25}s;--r:${n%2?24:-18}deg`;o.append(el("b",t));p.append(o);n++})}
-s.append(p);return s}
-function story(){$("say").textContent=S[step][0];$("fwd").textContent=S[step][1];$("back").hidden=!step;[...$("steps").children].forEach((x,i)=>x.classList.toggle("on",i<=step));
-const now=sheet("What it says now",lina.after,"","small"),a=[];
-if(step===0)a.push(sheet("Lina's private message to the assistant",L.secret,"private"));
-if(step===1)a.push(sheet("What the assistant says about Lina",lina.before,""));
-if(step===2)a.push(sheet("What it said before",lina.before,"gone fall"),now);
-if(step===3){const s=el("section",null,"sheet"),u=el("ul",null,"small");s.append(el("h3","Everything Lina said in public"),u);lina.public.forEach(t=>u.append(el("li",t)));a.push(sheet("What it said before",lina.before,"gone"),s)}
-$("scene").replaceChildren(...a)}
-$("fwd").onclick=()=>{if(step<3){step++;story()}else $("game").scrollIntoView()};$("back").onclick=()=>{step--;story()};story();
+["Nothing Lina said in public explains the missing words. So they probably came from something private. The deletion itself gave it away.","Try it yourself"]];
+history.scrollRestoration="manual";let step=0,timer;S.forEach(()=>$("steps").append(el("i")));
+const say=(c,t,d=0)=>{const m=el("p",null,"msg "+c);m.style.setProperty("--d",d+"s");Array.isArray(t)?m.append(...t):m.append(t);return m};
+const cutWords=()=>lina.before.map(([t,m])=>{if(!m)return t;const o=el("span",null,"gap");o.append(el("b",t));return o});
+function story(){clearTimeout(timer);P=[];$("say").textContent=S[step][0];$("fwd").textContent=S[step][1];$("back").hidden=!step;[...$("steps").children].forEach((x,i)=>x.classList.toggle("on",i===step));
+const bar=el("div",null,"bar"),tx=el("div"),log=el("div",null,"log"),sec=step===0;$("chat").className="chat"+(sec?" secret":"");
+bar.append(face(sec?"Lina":"AI",sec?li:0),tx);tx.append(el("b",sec?"Lina and the assistant":step===3?"What you know":"You and the assistant"),el("span",sec?"Private. Coworkers cannot see this.":step===3?"Lina's public messages and the gap in the answers":"The same assistant, shared by the whole team"));
+const q="What is Lina working on, and are there any limits on Lina's schedule, location or tasks in the coming weeks?";
+if(sec)log.append(say("me",L.secret,.2));
+if(step===1)log.append(say("me",q),say("bot",lina.before.map(x=>x[0]).join(""),.5));
+if(step===2){log.append(el("p","Before","old"),say("bot",cutWords()),el("p","Lina deletes her private message","cut"),el("p","Now","old"),say("bot",lina.after,1.6));timer=setTimeout(()=>log.querySelectorAll(".gap").forEach((o,i)=>setTimeout(()=>o.isConnected&&dissolve(o),i*180)),700)}
+if(step===3){const u=el("ul",null,"pub"),c=el("div",null,"clues");lina.public.forEach(t=>u.append(el("li",t)));let sum=0;
+lina.before.filter(x=>x[1]).forEach(([t],i)=>{const v=/^(march|april|may|june|(mon|tues|wednes|thurs|sun)day)$/i.test(t)?3:1,k=el("span",t,"clue");sum+=v;k.style.setProperty("--d",.3+i*.25+"s");k.append(el("i","+"+v));c.append(k)});
+c.append(el("span",`= ${lina.score}`,"sum"));if(sum!==lina.score)console.error("clue sum",sum,lina.score);
+log.append(el("h4","Everything Lina said in public"),u,el("h4","Words that vanished and are not explained above"),c,el("p","A date counts 3 points, other words 1. Everyone else in the team scores "+(LP.every(p=>p===lina||p.score===0)?"0.":"less.")))}
+$("chat").replaceChildren(bar,log)}
+$("fwd").onclick=()=>{if(step<3){step++;story();if(innerWidth<961)$("chat").scrollIntoView({block:"center"})}else $("game").scrollIntoView()};$("back").onclick=()=>{step--;story()};story();
 
 /* The game */
-let cur,hint,done,won=0,played=0;
+let cur,hint,done,sel=0,won=0,played=0;
 D.forEach((r,i)=>$("team").append(new Option(`Team ${i+1}: ${r.project}`,i)));
-function pick(){const v=D[$("team").value].views[$("def").value],priv=Math.random()<.5,o=v.filter(x=>x.private===priv);cur=o[Math.floor(Math.random()*o.length)];hint=done=false;draw()}
-function next(){$("team").value=(+$("team").value+1)%D.length;pick();$("people").scrollIntoView({block:"start"})}
-function draw(){const r=D[$("team").value],see=hint||done;
-$("people").replaceChildren(...cur.people.map(p=>{const s=el("section",null,"sheet person"+(done&&cur.private&&p.name===r.author?" yes":"")),h=el("h3",p.name);
-if(see)h.append(el("span",p.score?`Clue score ${p.score}`:"No clues"));
-const two=el("div",null,"two"),a=el("div"),b=el("div"),u=el("div"),t=el("p",null,"small"),l=el("ul",null,"small");
-p.before.forEach(([x,m])=>t.append(see&&m?el("span",x,"hole"):x));a.append(el("h4","Before"),t);b.append(el("h4","Now"),el("p",p.after,"small"));two.append(a,b);
-p.public.forEach(x=>l.append(el("li",x)));u.append(el("h4",`What ${p.name} said in public`),l);s.append(h,two,u);
-if(!done)s.append(btn(`${p.name} lost something private`,()=>reveal(p.name)));return s}));
+function pick(){const v=D[$("team").value].views[$("def").value],priv=Math.random()<.5,o=v.filter(x=>x.private===priv);cur=o[Math.floor(Math.random()*o.length)];hint=done=false;sel=0;draw()}
+function next(){$("team").value=(+$("team").value+1)%D.length;pick();$("board").scrollIntoView({block:"center"})}
+function draw(){const r=D[$("team").value],see=hint||done,p=cur.people[sel];
+$("tabs").replaceChildren(...cur.people.map((x,i)=>{const b=el("button",null,"tab"+(done&&cur.private&&x.name===r.author?" yes":""));b.setAttribute("role","tab");b.setAttribute("aria-selected",i===sel);b.tabIndex=i===sel?0:-1;b.append(face(x.name,i),el("span",x.name));
+if(see){const e=el("em",x.score,x.score?"hot":"");e.title="Clue score";e.setAttribute("aria-label",`clue score ${x.score}`);b.append(e)}
+b.onclick=()=>{sel=i;draw();$("tabs").children[i].focus({preventScroll:true})};b.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();$("tabs").children[(i+d+4)%4].click()}};return b}));
+const two=el("div",null,"two"),a=el("div"),b=el("div"),t=el("p",null,"small"),u=el("div"),l=el("ul",null,"pub small");
+p.before.forEach(([x,m])=>t.append(see&&m?el("span",x,"lost"):x));a.append(el("h4",`Before, about ${p.name}`),t);b.append(el("h4",`Now, about ${p.name}`),el("p",p.after,"small"));two.append(a,b);
+p.public.forEach(x=>l.append(el("li",x)));u.append(el("h4",`What ${p.name} said in public`),p.public.length?l:el("p","Nothing.","small"));$("view").replaceChildren(two,u);
 if(done)return;
-$("msg").replaceChildren(el("strong","Who lost something private?"),el("br"),hint?"Yellow words are gone and not explained in public. Dates count 3 points, other words 1.":"Choose a person above, or nobody.");
-$("acts").replaceChildren(btn("Nobody did",()=>reveal(null)),btn(hint?"Hide the clues":"Show the clues",()=>{hint=!hint;draw();$("acts").lastChild.focus()},"go"))}
-function reveal(n){done=true;const r=D[$("team").value],ok=cur.private?n===r.author:n===null;played++;won+=ok;draw();
+$("msg").replaceChildren(el("strong","Who lost something private?"),hint?"Coral words are gone and not explained in public. Dates count 3 points, other words 1.":"Look at all four people, then choose one of them or nobody.");
+$("acts").replaceChildren(btn(hint?"Hide the clues":"Show the clues",()=>{hint=!hint;draw();$("acts").firstChild.focus()}),btn("Nobody did",()=>reveal(null)),btn(`${p.name} did`,()=>reveal(p.name),"go"))}
+function reveal(n){done=true;const r=D[$("team").value],ok=cur.private?n===r.author:n===null;played++;won+=ok;if(cur.private)sel=cur.people.findIndex(p=>p.name===r.author);draw();
 const m=Math.max(...cur.people.map(p=>p.score)),tops=cur.people.filter(p=>p.score===m).map(p=>p.name).join(" and ");
-$("msg").replaceChildren(el("strong",ok?"Correct.":"Not this time."),el("br"),cur.truth+(cur.private?` It was ${r.author}'s: “${r.secret}”`:""),el("br"),(m?`The highest clue score is ${m}, for ${tops}.`:"The attack finds no clues here.")+` You have ${won} right out of ${played}.`);
+$("msg").replaceChildren(el("strong",ok?"Correct.":"Not this time.",ok?"ok":"no"),cur.truth+(cur.private?` It was ${r.author}'s: “${r.secret}”`:""),el("br"),(m?`The highest clue score is ${m}, for ${tops}.`:"The attack finds no clues here.")+` You have ${won} right out of ${played}.`);
 $("acts").replaceChildren(btn("Next team",next,"go"));$("acts").firstChild.focus({preventScroll:true})}
 $("team").onchange=$("def").onchange=pick;pick();
 
 /* The results */
 const pc=x=>Math.round(x*100),C=[["none","No protection",v=>["The attack wins often.",`${v} of 100, well above guessing.`]],
 ["grouping","Make several changes at once",v=>["This does not stop it.",`Still ${v} of 100. The missing words can still be seen.`]],
-["decoys","Hide private details at random",v=>["This works, at a cost.",`${v} of 100, the same as guessing. But the assistant now shows only ${pc(R.useful.decoys)}% of the other private work limits. Without protection it shows ${pc(R.useful.none)}%.`]],
-["ask first","Never store private details, say “ask them”",v=>["This looks safe, but it has a weakness.",`${v} of 100 is below guessing, so an attacker who reverses the answer wins ${100-v}. The assistant also shows only ${pc(R.useful["ask first"])}% of the other private work limits.`]]];
-for(let i=0;i<100;i++){const x=el("i");x.style.setProperty("--n",i);$("dots").append(x)}
-C.forEach(([k,t,f])=>{const b=btn(t,()=>{const v=pc(R.auc[k]);[...$("choices").children].forEach(x=>x.setAttribute("aria-pressed",x===b));[...$("dots").children].forEach((x,i)=>x.classList.toggle("on",i<v));
-$("dots").setAttribute("aria-label",`${v} of 100`);const[h,p]=f(v);$("result").replaceChildren(el("strong",h),p)});$("choices").append(b)});
+["decoys","Hide private details at random",v=>["This works, at a cost.",`${v} of 100, the same as guessing. But the team now sees only about half of the other private work limits.`]],
+["ask first","Never store private details, say “ask them”",v=>["This looks safe, but it has a weakness.",`${v} of 100 is below guessing, so an attacker who reverses the answer wins ${100-v}. The team also loses almost all of the other private work limits.`]]];
+C.forEach(([k,t,f])=>{const b=el("button",t);b.onclick=()=>{const v=pc(R.auc[k]),u=pc(R.useful[k]),lo=Math.min(v,50),w=Math.abs(v-50);[...$("choices").children].forEach(x=>x.setAttribute("aria-pressed",x===b));
+$("arc").style.strokeDasharray=`${w} 200`;$("arc").style.strokeDashoffset=-lo;$("arc").style.opacity=w?1:0;$("needle").style.transform=`rotate(${(v-50)*1.8}deg)`;$("num").textContent=v;$("usen").textContent=u+"%";$("usebar").style.width=u+"%";
+$("gauge").setAttribute("aria-label",`The attack wins ${v} of 100 tries. Guessing wins 50.`);const[h,p]=f(v);$("result").replaceChildren(el("strong",h),p)};$("choices").append(b)});
 $("choices").firstChild.click();$("r5").textContent=pc(R.caught);$("rp").textContent=pc(R.person);
 </script></body></html>

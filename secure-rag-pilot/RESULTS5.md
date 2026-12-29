@@ -52,5 +52,6 @@ Granite gave away the private reason. The attack still used the common-word list
 - Granite changes its wording more: the usual score after an innocent change is 2, against 1 for Qwen3.
 - Against a full rewrite, public messages add nothing clear here (gain 0.04, interval includes 0). They matter against ordinary deletion (gain 0.31 to 0.32).
 - With two looks, decoys are slightly above guessing (lower limit 0.51), so a patient attacker may still gain something.
-- Extra checks, chosen afterwards: recalculation is identical. With dates counted once, rule comparisons are 0.66 to 0.71. Private limits without a day or month
-  give 0.63 (0.57 to 0.68) for C and 0.61 (0.57 to 0.66) for D, below the 0.65 mark used for all teams together.
+- Extra checks, chosen afterwards: recalculation is identical. With dates counted once, rule comparisons are 0.65 to 0.70. Private limits without a day or month
+  give 0.63 (0.56 to 0.68) for C and 0.61 (0.57 to 0.66) for D, below the 0.65 mark used for all teams together. (Corrected on 28 December 2026: these extra
+  checks first included the five excluded teams, which gave 0.66 to 0.71 and nearly the same values without dates.)

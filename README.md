@@ -12,7 +12,9 @@ The files in `secure-rag-pilot/results/` named `stand-in` come from a pipeline c
 |---|---|
 | `secure-rag-proposal/` | First project proposal. It covers only the early tests |
 | `secure-rag-pilot/` | Test code, Colab notebook, and the pass/fail rules |
+| `secure-rag-pilot/demo/` | Offline demo: download `index.html` and open it in a browser |
 | `secure-rag-guides/` | Why this can be a paper, full documentation, English and Arabic explanation, interview preparation, one-page evidence |
-| `secure-rag-report/` | Course report and paper draft (Word and PDF), with the scripts that build them |
+| `secure-rag-report/` | **Research paper** (`Secure_RAG_Research_Paper`), course report and the earlier paper draft (Word and PDF), with the scripts that build them |
+| `secure-rag-popets/` | The paper in the PoPETs 2027 template, with its LaTeX source. Not submitted or peer reviewed |
 
 See `secure-rag-pilot/README.md` for details. All people and secrets in the data are fictional.

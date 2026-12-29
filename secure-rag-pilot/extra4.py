@@ -8,6 +8,7 @@ import test3
 from attack import auc
 from main_study import analyse, auc_of, compare, observe, verdict
 from run_local import HERE
+from test2 import gives_away
 
 if __name__ == "__main__":
     path = HERE / (sys.argv[1] if len(sys.argv) > 1 else "results4/qwen3-4b-q4km_main")
@@ -15,6 +16,7 @@ if __name__ == "__main__":
     old = json.loads((path.parent / f"{path.name}_results.json").read_text(encoding="utf-8"))
     new = json.loads(json.dumps(analyse(data)))
     print("Recalculated result is identical:", new == {k: v for k, v in old.items() if k != "verdict"}, "| verdict identical:", verdict(new) == old["verdict"])
+    data = [r for r in data if not gives_away(r)]      # same teams as in the main analysis
     print("Secret's limit visible:", new["secret_visible"])
     dated = [bool(test3.terms(r["effect"]) & test3.DATES) for r in data]
     groups = {"all": data, "private limit names a day or month": [r for r, d in zip(data, dated) if d], "no day or month": [r for r, d in zip(data, dated) if not d]}
