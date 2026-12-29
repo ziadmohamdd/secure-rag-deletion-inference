@@ -1,0 +1,36 @@
+{
+ "2_Full_Documentation.docx": {
+  "1. The project in short": 2,
+  "2. Words used in this project": 2,
+  "3. How the project developed": 3,
+  "4. The data": 3,
+  "5. The assistant": 4,
+  "6. The four deletion methods": 4,
+  "7. The attack": 4,
+  "8. What a private deletion is compared with": 6,
+  "9. The rules, fixed before each run": 6,
+  "10. Results of the attack": 6,
+  "11. The defenses": 8,
+  "12. Extra checks, chosen after seeing the results": 9,
+  "13. What may and may not be claimed": 9,
+  "14. Problems and how they were fixed": 9,
+  "15. Limits of the work": 9,
+  "16. Files in the repository": 10,
+  "17. How to check or run it again": 10,
+  "18. The demo": 11,
+  "19. Ethics and use of AI": 11,
+  "References": 11
+ },
+ "Secure_RAG_Report.docx": {
+  "Summary": 2,
+  "1. The problem": 2,
+  "2. Related work and what is new": 2,
+  "3. Method": 3,
+  "4. From first test to main study": 5,
+  "5. Results": 5,
+  "6. Limits": 7,
+  "7. Conclusion": 8,
+  "8. Demo and materials": 8,
+  "References": 8
+ }
+}

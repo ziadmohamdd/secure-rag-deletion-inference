@@ -76,10 +76,10 @@ const EXAMPLE = [["Before", "\u201cLina is working on the customer survey this w
   ["Lina's public messages", "Two messages, about the customer survey and the security checklist. Neither mentions the login page or April."]];
 
 // ---------------- course report ----------------
-const r = kit("Calibri", 22);
+const r = require("../secure-rag-guides/style.js").styled();
 const report = [
-  r.title("Can Deleting a Secret Reveal It? Deletion Inference in Shared AI Assistant Memory"),
-  r.p("**Student:** Ziad Elsayed Fouad, 320230025"), r.p("**Course:** Data Security, Egypt-Japan University of Science and Technology"), r.p("**Topic:** 10, Secure Retrieval-Augmented Generation (RAG)"), r.p("**Date:** December 2026"),
+  ...r.cover("full", "Can Deleting a Secret Reveal It?", "Deletion Inference in Shared AI Assistant Memory", "Course report. December 2026."),
+  r.p("**Course:** Data Security, Egypt-Japan University of Science and Technology"), r.p("**Topic:** 10, Secure Retrieval-Augmented Generation (RAG)"), r.contents(), r.break(),
   r.h("Summary"),
   r.p("Teams now share AI assistants that remember what each person said. When someone deletes a private message, the assistant stops mentioning it. This project shows that the silence itself can leak. A coworker who compares the assistant's answers from before and after, and who has read the team's public messages, can notice that a detail vanished without any public explanation. That suggests that something private disappeared, and whose it was."),
   r.p(`I tested this on 300 fictional teams with two language models, using rules fixed before each run. The attack told private deletions from ordinary ones with an AUC of ${n2(G.attack["D|ordinary deletion"]["with public"][0])} to ${n2(S.attack["C|ordinary deletion"]["with public"][0])}, where 0.5 is guessing and 1.0 is perfect. All three runs met the rules. The attack is a tendency, not proof: when only 5% false alarms are allowed, it catches between ${pc(G.rate_at_5pct.C)} and ${pc(S.rate_at_5pct.D)} of private deletions. It also cannot tell a deletion from a private limit that simply ended.`),
@@ -141,7 +141,7 @@ const report = [
   r.p("Removing private information from a shared assistant can leave a trace that an ordinary coworker can use. The trace is statistical and depends on the model, but it appeared in every run, including one with another model and one with other data. It comes from combining two harmless sources: the assistant's answers and the public messages. Systems that promise deletion should therefore also consider what the deletion looks like from outside, and the defenses that worked here had a real cost."),
   r.h("8. Demo and materials"),
   r.p("The demo is one web page that works offline (secure-rag-pilot/demo/index.html). The user plays the coworker, compares real saved answers from the first 20 test teams, guesses what disappeared, and then sees the truth, with or without a defense."),
-  r.p(`Code, rules, all saved answers and results, including the failed practice rounds: ${REPO} (private repository; access on request).`),
+  r.p(`Code, rules, all saved answers and results, including the failed practice rounds, are in the project repository.`),
   r.p("**Use of AI tools.** I used an AI assistant (Claude, by Anthropic) to help develop the idea, write the code, run the tests and draft this report."),
   r.h("References"), ...refs(r)];
 
@@ -204,4 +204,4 @@ const paper = [
   a.h("References"), ...refs(a)];
 
 module.exports = { kit, Q, S, G, n2, ci, pc, attackTable, defTable, F1, F2, REFS, refs, REPO, W };   // reused by ../secure-rag-guides/build_guides.js
-if (require.main === module) r.save("Secure_RAG_Report.docx", "Can Deleting a Secret Reveal It?", report).then(() => a.save("Secure_RAG_Paper_Draft.docx", "Silence After Deletion", paper));
+if (require.main === module) r.save("Secure_RAG_Report.docx", "Can Deleting a Secret Reveal It?", report, __dirname).then(() => a.save("Secure_RAG_Paper_Draft.docx", "Silence After Deletion", paper));

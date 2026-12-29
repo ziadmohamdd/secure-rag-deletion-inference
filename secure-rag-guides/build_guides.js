@@ -1,15 +1,18 @@
 // Builds the guides (Word). Main numbers come from the saved results.   node build_guides.js   (needs the npm package "docx")
-const D = require("docx"), B = require("../secure-rag-report/build_docs.js");
-const { kit, Q, S, G, n2, ci, pc, attackTable, defTable, F1, F2, refs, REPO, W } = B;
-const k = kit("Calibri", 22), save = (f, t, kids) => k.save(f, t, kids, __dirname);
+const D = require("docx"), B = require("../secure-rag-report/build_docs.js"), { styled, C } = require("./style.js");
+const { Q, S, G, n2, ci, pc, attackTable, defTable, F1, F2, refs, W } = B;
+const k = styled(), save = (f, t, kids) => k.save(f, t, kids, __dirname);
 const auc = (r, key, v = "with public") => n2(r.attack[key][v][0]), O = "ordinary deletion";
-const who = "Ziad Elsayed Fouad, 320230025. Data Security, E-JUST. December 2026.";
+const when = "Data Security project. December 2026.";
+const mainRange = r => `${auc(r, "D|" + O)} to ${auc(r, "C|" + O)}`;
+const EXAMPLE = [k.img("example.png", 600, 290, "The real example. Before the deletion the answer says that Lina must hand over the login page before April. After it, this is gone. Her two public messages are about the customer survey and the security checklist, so the loss is unexplained and scores 5.")];
 const range = (r, f = x => x) => [f(r.C), f(r.D)];
 
 // ================= 1. why it can be a research paper =================
 const why = [
-  k.title("Why This Project Can Become a Strong Research Paper"), k.p(who),
-  k.p("**In one sentence:** when a person deletes a private message from a shared AI assistant, the change in the assistant's answers can itself tell a coworker that something private disappeared, and whose it was."),
+  ...k.cover("band", "Why This Project Can Become a Strong Research Paper", "Deletion inference in shared AI assistant memory", when),
+  k.note("**In one sentence:** when a person deletes a private message from a shared AI assistant, the change in the assistant's answers can itself tell a coworker that something private disappeared, and whose it was."),
+  ...k.stats([[mainRange(Q), "AUC in the main study. 0.5 is guessing and 1.0 is perfect"], ["300", "fictional teams, in two datasets"], ["3 of 3", "runs met the rules that were fixed before them"]]),
   k.h("1. The question is new, as far as I found"),
   k.p("Most work on private data in AI assistants asks one of two questions: can someone steal the data, or is deleted data really gone? This project assumes that deletion works and asks a third question: **what does the deletion itself reveal?**"),
   k.t([["Known work", "What it asks", "What is different here"],
@@ -25,14 +28,14 @@ const why = [
     `**Deleting more carefully does not solve it.** Rewriting every note still gives ${auc(Q, "D|" + O)} in the main study.`,
     "**No access rule is broken.** The attacker only asks normal questions and remembers public messages. Permission checks alone would not stop this.",
     "**An obvious defense fails.** Grouping deletions together weakens attacks on trained models, but it does not meet the rule here."]),
+  k.p("Here is a real case from the main study. Lina had deleted a private message about a lawsuit.", { keepNext: true }), ...EXAMPLE,
   k.h("3. The evidence is careful"),
-  F1(k),
   k.b(["**Rules came first.** The pass and fail rules were saved in the Git history before each run, so they could not be changed to fit the result.",
     `**It was repeated.** One main study and two repeats, with 300 different teams, two datasets and two models. All three met the rules.`,
     "**The attack was frozen.** It was fixed before test 3 and used unchanged on the new data and the new model.",
     "**The comparison is fair.** A private deletion is compared with ordinary deletions, updates, full rewrites and limits that ended, not only with \u201cnothing happened\u201d.",
     "**Bad results are reported.** Test 1 was weak, test 2 passed only in part, and two practice rounds failed. All of it is in the repository.",
-    "**It can be checked.** All model answers are saved, and recalculating from them gives the same numbers."]),
+    "**It can be checked.** All model answers are saved, and recalculating from them gives the same numbers."]), F1(k),
   k.h("4. It matters in practice"),
   k.p("Shared assistants with memory are being added to workplaces, and users expect a delete button to protect them. This work gives designers a concrete lesson: check what remains after a deletion, and also what the change looks like to other people. It also measures the price of hiding it."),
   k.t(defTable, [1.3, 1.4, 1.4, 1.5]), k.gap(),
@@ -46,15 +49,17 @@ const why = [
     ["Only one assistant design", "True", "Test a widely used memory system"],
     ["Someone may have done it already", "Not found in a wider search on 28 December 2026, but several papers were read only in part, and close ones keep appearing", "Read the closest papers in full, and search again just before submission"]], [1.2, 2.2, 1.6]), k.gap(),
   k.h("6. My honest judgment"),
-  k.p("**It is a strong course project and a promising paper, but not ready to submit yet.** The idea, the method and the negative results are its best parts. The data and the size of the models are its weakest. A workshop or student track on AI security or privacy is a realistic first target. A top security conference would very likely expect the extra work below. Acceptance can never be promised."),
+  k.note("**It is a strong course project and a promising paper, but not ready to submit yet.** The idea, the method and the negative results are its best parts. The data and the size of the models are its weakest. A workshop or student track on AI security or privacy is a realistic first target. A top security conference would very likely expect the extra work below. Acceptance can never be promised."),
   k.h("7. Steps from here to a submission"),
   k.n(["Read papers [12] to [14] in full, and repeat the literature search just before submitting.", "Ask the professor which venue fits and whether they would supervise the paper.", "Fix new rules, then test more realistic conversations.", "Test at least one larger model, and if possible a widely used memory system.", "Optional: design a defense that keeps more useful information, or a stronger attack.", "Rewrite the draft in my own words, follow the venue's format and AI policy, and make the code public or anonymous."], "n1"),
   k.h("References"), ...refs(k).filter((_, i) => i !== 10)];
 
 // ================= 2. full documentation =================
 const doc = [
-  k.title("Full Project Documentation"), k.p("Can Deleting a Secret Reveal It? Deletion Inference in Shared AI Assistant Memory", { italics: true }), k.p(who),
+  ...k.cover("full", "Full Project Documentation", "Can Deleting a Secret Reveal It? Deletion Inference in Shared AI Assistant Memory", when),
   k.p("This file explains every part of the project: the idea, the data, the code, the tests, the results, the problems and how to run it again. The course report is the short version."),
+  ...k.stats([[mainRange(Q), "AUC in the main study. 0.5 is guessing"], [mainRange(S), "on a second dataset"], [mainRange(G), "on a second model"]]),
+  k.contents(), k.break(),
   k.h("1. The project in short"),
   k.p("A team shares an AI assistant that remembers messages. Someone tells it something private and later deletes it. The assistant stops mentioning the related detail. A coworker compares the old and new answers with the public messages. If a detail vanished and nothing public explains it, something private probably disappeared."),
   k.b([`**Result:** the attack separates private from ordinary deletions with an AUC of ${auc(Q, "D|" + O)} to ${auc(Q, "C|" + O)} in the main study, ${auc(S, "D|" + O)} to ${auc(S, "C|" + O)} on a second dataset and ${auc(G, "D|" + O)} to ${auc(G, "C|" + O)} on a second model.`, "**Limit:** it shows that private information disappeared, not that it was deleted, and a single alarm is not proof.", "**Defenses:** grouping failed. Decoys and ask first met the rule but hid much useful information."]),
@@ -104,6 +109,7 @@ const doc = [
   k.h2("A real example (main study, team 4006)"),
   k.p("Lina's private message: \u201cI am meeting my lawyer about a lawsuit, so I have to hand over the login page before April.\u201d", { keepNext: true }),
   k.t([["Step", "Result"], ["Words lost from the answer about Lina", "april, hand, login, page, remotely"], ["Often added by the assistant, so removed", "hand, remotely"], ["In Lina's public messages, so removed", "none"], ["Left", "april (3), login (1), page (1)"], ["Scores", "Lina 5, Karim 0, Mona 0, Sara 0. The suspect is Lina, which is correct"]], [1.4, 2]), k.gap(),
+  ...EXAMPLE,
   k.p("The attack learns nothing about the lawsuit. It learns that something about Lina disappeared without a public explanation."),
   k.p("**Where it came from:** this version was chosen from eight on the 60 teams of test 2, then frozen. It needs no training. The list of common words was learned from Qwen3 practice answers and also used unchanged for Granite."),
   k.h("8. What a private deletion is compared with"),
@@ -128,9 +134,8 @@ const doc = [
   k.h("15. Limits of the work"),
   k.b(["The data is artificial and made from templates.", "Two small models and one assistant design.", "The assistant repeats private limits without saying that they are private. One that never uses them would not leak in this way.", "The second model used the same teams as the main study.", "Decoys were tested with at most two later looks.", "The visibility measure counts shared words and cannot tell \u201ccan\u201d from \u201ccannot\u201d."]),
   k.h("16. Files in the repository"),
-  k.p(`${REPO} (private)`),
   k.t([["File or folder", "Purpose"],
-    ["secure-rag-pilot/world.py", "Names, reasons and templates"], ["secure-rag-pilot/assistant.py", "Memory, notes, search, answers and deletion"], ["secure-rag-pilot/attack.py", "AUC and the first attack"], ["test2.py, test3.py", "Tests 2 and 3. The final attack is in test3.py"], ["main_study.py", "Main study, defenses, rules and tables"], ["second_set.py", "School dataset"], ["run_local4.py, run_more.py", "Run the main study and the repeats"], ["extra4.py", "Recalculation and extra checks"], ["RULES2.md to RULES5.md", "Rules fixed before each run"], ["RESULTS.md to RESULTS5.md", "Result of each run, with weaknesses"], ["results/ to results5/", "Saved answers and numbers, including failed practice"], ["LITERATURE.md", "Related papers and how much of each was read"], ["demo/index.html", "Offline demo"], ["test_*.py", "Automatic checks of the code"], ["secure-rag-report/", "Course report and paper draft"], ["secure-rag-guides/", "This file and the other guides"], ["secure-rag-proposal/", "The old proposal. It covers only the early tests"]], [1.5, 2.2]), k.gap(),
+    ["secure-rag-pilot/world.py", "Names, reasons and templates"], ["secure-rag-pilot/assistant.py", "Memory, notes, search, answers and deletion"], ["secure-rag-pilot/attack.py", "AUC and the first attack"], ["test2.py, test3.py", "Tests 2 and 3. The final attack is in test3.py"], ["main_study.py", "Main study, defenses, rules and tables"], ["second_set.py", "School dataset"], ["run_local4.py, run_more.py", "Run the main study and the repeats"], ["extra4.py", "Recalculation and extra checks"], ["RULES2.md to RULES5.md", "Rules fixed before each run"], ["RESULTS.md to RESULTS5.md", "Result of each run, with weaknesses"], ["results/ to results5/", "Saved answers and numbers, including failed practice"], ["LITERATURE.md", "Related papers and how much of each was read"], ["demo/index.html", "Offline demo"], ["test_*.py", "Automatic checks of the code"], ["secure-rag-report/", "Course report and paper draft"], ["secure-rag-popets/", "The paper in the PoPETs format"], ["secure-rag-guides/", "This file and the other guides"], ["secure-rag-proposal/", "The old proposal. It covers only the early tests"]], [1.5, 2.2]), k.gap(),
   k.h("17. How to check or run it again"),
   k.p("Run these in the secure-rag-pilot folder. Python 3.12 with numpy, scipy and scikit-learn is needed."),
   k.t([["Goal", "Command"], ["Recalculate the main study (no model needed)", "python -X utf8 extra4.py"], ["Recalculate the school set", "python -X utf8 extra4.py results5/qwen3-4b-q4km_school"], ["Recalculate Granite", "python -X utf8 extra4.py results5/granite-4.0-micro-q4km_office"], ["Automatic checks", "python -m unittest test_pilot test_test2 test_test3 test_main_study"], ["Main study again (about 8 hours)", "python -X utf8 run_local4.py"], ["School set again", "python -X utf8 run_more.py qwen school"], ["Granite again", "python -X utf8 run_more.py granite office"], ["Rebuild the demo", "python -X utf8 build_demo.py"]], [1.3, 2.2]), k.gap(),
@@ -142,24 +147,23 @@ const doc = [
   k.h("References"), ...refs(k)];
 
 // ================= 3. English and Arabic =================
-const nob = { style: D.BorderStyle.NONE, size: 0, color: "FFFFFF" }, thin = { style: D.BorderStyle.SINGLE, size: 2, color: "999999" }, thick = { style: D.BorderStyle.SINGLE, size: 6, color: "000000" };
+const nob = { style: D.BorderStyle.NONE, size: 0, color: "FFFFFF" }, thin = { style: D.BorderStyle.SINGLE, size: 4, color: C.line };
 const AF = { ascii: "Calibri", hAnsi: "Calibri", cs: "Arial" };
 // Arabic text: Latin words and numbers become their own left-to-right runs, so they are not reversed.
 const ar = (t, o = {}) => t.split("**").flatMap((x, i) => x.split(/([A-Za-z0-9](?:[A-Za-z0-9 .,\-]*[A-Za-z0-9])?%?)/).filter(Boolean).map(y => {
   const latin = /^[A-Za-z0-9]/.test(y), b = i % 2 === 1 || !!o.bold, z = o.size || 22;
-  return new D.TextRun({ text: y, bold: b, boldComplexScript: b, size: z, sizeComplexScript: z, font: AF, rightToLeft: !latin });
+  return new D.TextRun({ text: y, bold: b, boldComplexScript: b, size: z, sizeComplexScript: z, color: o.color, font: AF, rightToLeft: !latin });
 }));
 const arP = (t, o = {}) => new D.Paragraph({ children: ar(t, o), bidirectional: true, spacing: { after: o.after ?? 60, line: 276 }, keepNext: o.keepNext });
-const enP = (t, o = {}) => new D.Paragraph({ children: t.split("**").map((x, i) => new D.TextRun({ text: x, bold: i % 2 === 1 || o.bold, size: o.size || 21 })), spacing: { after: 60, line: 264 }, keepNext: o.keepNext });
-const cell = (kid, w, bottom) => new D.TableCell({ width: { size: w, type: D.WidthType.DXA }, margins: { top: 70, bottom: 70, left: 110, right: 110 }, borders: { top: nob, left: nob, right: nob, bottom }, children: [kid] });
-const grid = (rows, ws) => new D.Table({ width: { size: W, type: D.WidthType.DXA }, columnWidths: ws, borders: { top: thick, bottom: thick, left: nob, right: nob, insideVertical: nob, insideHorizontal: nob }, rows });
-const pair = rows => [grid(rows.map(([e, a]) => new D.TableRow({ cantSplit: true, children: [cell(enP(e), W / 2, thin), cell(arP(a), W / 2, thin)] })), [W / 2, W / 2]), k.gap()];
-const hh = (e, a) => new D.Paragraph({ heading: D.HeadingLevel.HEADING_1, tabStops: [{ type: D.TabStopType.RIGHT, position: W }], children: [new D.TextRun(e), new D.TextRun("\t"), new D.TextRun({ text: a, rightToLeft: true, bold: true, boldComplexScript: true, sizeComplexScript: 28, font: AF })] });
-const three = (rows, ws) => [grid(rows.map((r, i) => new D.TableRow({ cantSplit: true, tableHeader: i === 0, children: r.map((c, j) => cell(j === r.length - 1 ? arP(c, { bold: i === 0, size: 20, keepNext: i < rows.length - 1 }) : enP(c, { bold: i === 0, size: 19, keepNext: i < rows.length - 1 }), ws[j], i ? thin : thick)) })), ws), k.gap()];
+const enP = (t, o = {}) => new D.Paragraph({ children: t.split("**").map((x, i) => new D.TextRun({ text: x, bold: i % 2 === 1 || o.bold, size: o.size || 21, color: o.color })), spacing: { after: 60, line: 264 }, keepNext: o.keepNext });
+const cell = (kid, w, bottom, fill) => new D.TableCell({ verticalAlign: D.VerticalAlignTable.CENTER, shading: fill && { type: D.ShadingType.CLEAR, fill, color: "auto" }, width: { size: w, type: D.WidthType.DXA }, margins: { top: 45, bottom: 45, left: 110, right: 110 }, borders: { top: nob, left: nob, right: nob, bottom }, children: [kid] });
+const grid = (rows, ws) => new D.Table({ width: { size: W, type: D.WidthType.DXA }, columnWidths: ws, borders: { top: nob, bottom: nob, left: nob, right: nob, insideVertical: nob, insideHorizontal: nob }, rows });
+const pair = rows => [grid(rows.map(([e, a]) => new D.TableRow({ cantSplit: true, children: [cell(enP(e), W / 2, thin), cell(arP(a), W / 2, thin, C.mist)] })), [W / 2, W / 2]), k.gap()];
+const hh = (e, a) => k.h(e, [new D.TextRun("\t"), new D.TextRun({ text: a, rightToLeft: true, bold: true, boldComplexScript: true, sizeComplexScript: 30, font: AF })], [{ type: D.TabStopType.RIGHT, position: W }]);
+const three = (rows, ws) => [grid(rows.map((r, i) => new D.TableRow({ cantSplit: true, tableHeader: i === 0, children: r.map((c, j) => cell(j === r.length - 1 ? arP(c, { bold: i === 0, color: i ? undefined : "FFFFFF", size: 20, keepNext: i < rows.length - 1 }) : enP(c, { bold: i === 0, color: i ? undefined : "FFFFFF", size: 19, keepNext: i < rows.length - 1 }), ws[j], thin, i ? (i % 2 ? undefined : C.mist) : C.teal)) })), ws), k.gap()];
 
 const both = [
-  k.title("The Whole Project in English and Arabic"),
-  new D.Paragraph({ bidirectional: true, spacing: { after: 120 }, children: ar("شرح المشروع كاملًا بالإنجليزية والعربية", { bold: true, size: 30 }) }), k.p(who),
+  ...k.cover("band", "The Whole Project in English and Arabic", new D.Paragraph({ bidirectional: true, spacing: { before: 60, after: 60 }, children: ar("شرح المشروع كاملًا بالإنجليزية والعربية", { bold: true, size: 32, color: "FFFFFF" }) }), when),
   hh("1. The idea", "الفكرة"),
   ...pair([["Teams now share AI assistants that remember what everyone said.", "أصبحت فرق العمل تستخدم مساعد ذكاء اصطناعي مشتركًا يتذكر ما قاله كل شخص."],
     ["Someone tells the assistant something private, then deletes it. The assistant stops mentioning it.", "يخبر شخص المساعد بشيء خاص، ثم يحذفه، فيتوقف المساعد عن ذكره."],
@@ -224,12 +228,12 @@ const both = [
     ["An AI assistant (Claude) helped with the idea, code, tests and writing.", "ساعدني مساعد ذكاء اصطناعي (Claude) في الفكرة والبرمجة والاختبارات والكتابة."]])];
 
 // ================= 4. interview preparation =================
-const qa = rows => rows.flatMap(([q, x]) => [k.p(`**${q}**`, { keepNext: true, after: 30 }), k.p(x, { after: 140 })]);
+const qa = rows => rows.flatMap(([q, x]) => [k.q(q), k.p(x, { after: 150 })]);
 const talk = [
-  k.title("Interview Preparation"), k.p(who),
+  ...k.cover("band", "Interview Preparation", "Short answers to practice before the meeting", when),
   k.p("Use this to practice, not to read from. Say the answers in your own words. If you cannot explain one, go back to that section of the full documentation."),
   k.h("1. The 30-second explanation"),
-  k.p("\u201cTeams share AI assistants that remember messages. When someone deletes a private message, the assistant's answers change. I show that a coworker can compare the old and new answers with the public messages and notice that something private disappeared, and usually whose it was. I tested this on two datasets and two models, and I tested three defenses.\u201d"),
+  k.note("\u201cTeams share AI assistants that remember messages. When someone deletes a private message, the assistant's answers change. I show that a coworker can compare the old and new answers with the public messages and notice that something private disappeared, and usually whose it was. I tested this on two datasets and two models, and I tested three defenses.\u201d"),
   k.h("2. Numbers to remember"),
   k.t([["Number", "Meaning"], ["0.5", "Guessing"], [`About 0.8 (${auc(Q, "C|" + O)} and ${auc(Q, "D|" + O)})`, "Main study, methods C and D"], [`${auc(S, "D|" + O)} to ${auc(S, "C|" + O)}`, "School data"], [`${auc(G, "D|" + O)} to ${auc(G, "C|" + O)}`, "Second model, weaker"], ["About 0.4", "Without public messages, worse than guessing"], [`${pc(Q.person.D[0])} to ${pc(Q.person.C[0])}`, "Right person in the main study. Guessing gives 25%"], [`About ${pc(Q.rate_at_5pct.C)}`, "Private deletions caught in the main study when 5% false alarms are allowed"], ["200 + 100", "Different fictional teams"]], [1.2, 2.4]), k.gap(),
   k.h("3. Questions about the idea"),
@@ -263,8 +267,8 @@ const talk = [
 
 // ================= 5. one-page evidence =================
 const one = [
-  k.title("Evidence Sheet: Deletion Inference in Shared AI Memory"), k.p(who, { after: 80 }),
-  k.p("**Claim.** A coworker who compares a shared assistant's answers before and after a change, and remembers the public messages, can tell better than by guessing that private information disappeared, and usually whose it was.", { after: 80 }),
+  ...k.cover("slim", "Evidence Sheet", "Deletion Inference in Shared AI Memory", when),
+  k.note("**Claim.** A coworker who compares a shared assistant's answers before and after a change, and remembers the public messages, can tell better than by guessing that private information disappeared, and usually whose it was.", { after: 80 }),
   k.p("**How it differs from other Secure RAG work.** Common topics are stealing documents, poisoned data and access control. Work on deletion usually asks whether deleted data survives. Here the deletion works, no access rule is broken, and **the disappearance itself is the leak**. In 26 related works, many checked by abstract, I found none with this combination (search of 28 December 2026).", { after: 80 }),
   k.t([["Methods C and D (AUC, 0.5 is guessing)", "Main study, 200 teams", "School data, 100 teams", "Second model"],
     ["Private against ordinary deletion", ...[Q, S, G].map(r => `${auc(r, "C|" + O)} and ${auc(r, "D|" + O)}`)], ["The same without public messages", ...[Q, S, G].map(r => `${auc(r, "C|" + O, "answers only")} and ${auc(r, "D|" + O, "answers only")}`)],
@@ -272,7 +276,7 @@ const one = [
   k.b(["**Rules first:** pass and fail rules were saved in Git before each run.", "**Frozen attack:** the same attack was used on new data and a new model.", "**Fair comparison:** tested against ordinary deletions, updates, rewrites and limits that ended.", "**Defenses:** grouping failed. Decoys and ask first met the rule but hid about 46% and 89% of the useful private limits on Qwen3.", "**Open results:** saved answers, weak early tests and failed practice rounds are all in the repository."]),
   k.p("**Limits.** The data is artificial, both models are small, and one alarm is not proof. The attack cannot tell deletion from a private limit that ended.", { after: 80 }),
   k.p("**Closest works.** Gao et al., PETS 2022 (arXiv:2202.03460); Chen et al., CCS 2021 (arXiv:2005.02205, grouping); Minaei et al., PETS 2019 (arXiv:1710.11271, decoys); Santos-Grueiro, 2026 (arXiv:2612.39085).", { after: 80 }),
-  k.p(`**Repository:** ${REPO} (private, access on request). AI use: Claude helped with the idea, code, tests and writing.`, { after: 0 })];
+  k.p(`**AI use.** Claude helped with the idea, code, tests and writing.`, { after: 0 })];
 
 (async () => {
   await save("1_Why_This_Can_Be_A_Research_Paper.docx", "Why This Project Can Become a Strong Research Paper", why);
